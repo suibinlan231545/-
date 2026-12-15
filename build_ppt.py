@@ -2,6 +2,7 @@
 """生成 12 页答辩 PPT。"""
 
 import os
+import sys
 from pptx import Presentation
 from pptx.util import Inches, Pt, Emu
 from pptx.dml.color import RGBColor
@@ -141,8 +142,8 @@ def build():
     add_text(s, 'Faster R-CNN 目标检测  +  DeepLabV3 语义分割  +  服装区域后处理',
              Inches(1.0), Inches(3.5), Inches(11.5), Inches(0.5),
              size=17, color=GRAY)
-    add_text(s, '答辩人：（姓名）        组员：（姓名）、（姓名）',
-             Inches(1.0), Inches(5.3), Inches(8), Inches(0.45), size=15, color=DARK)
+    add_text(s, '史博磊    孙世全    匡宇',
+             Inches(1.0), Inches(5.3), Inches(8), Inches(0.45), size=16, color=DARK)
     add_text(s, '计算机与人工智能学院        2026 年 12 月',
              Inches(1.0), Inches(5.85), Inches(8), Inches(0.45), size=15, color=GRAY)
 
@@ -271,7 +272,7 @@ def build():
              size=15, bold=True, color=RGBColor(0xC8, 0x6A, 0x00))
     add_text(s, '人物检测置信度：0.979 ～ 0.999\n'
                  '手提包目标：0.959 / 0.976 / 0.979（均可检出）\n'
-                 '单图耗时：1.24 ～ 11.34 s，平均 4.5 s\n'
+                 '单图耗时：1.57 ～ 13.34 s，平均 5.4 s\n'
                  '衣着像素占 person 比例：0.027 ～ 0.557',
              Inches(7.2), Inches(2.5), Inches(5.1), Inches(2.6),
              size=15, color=DARK, line_spacing=1.7)
@@ -345,7 +346,7 @@ def build():
     add_text(s, '用两组预训练模型搭出一个可演示系统：Faster R-CNN 回答“衣服在哪里”，'
                  'DeepLabV3 回答“哪些像素属于人”，再用肤色/发色过滤把人体收缩为衣着，'
                  '最后以“框 + 半透明掩码 + 轮廓”完成可视化。6 张图实测，'
-                 '检测置信度均 ≥0.98，平均单图 4.5 s（纯 CPU）。',
+                 '检测置信度均 ≥0.98，平均单图 5.4 s（纯 CPU）。',
              Inches(0.8), Inches(2.2), Inches(5.6), Inches(3.0),
              size=14.5, color=DARK, line_spacing=1.5)
 
@@ -360,7 +361,7 @@ def build():
     ridged_panel(s, Inches(6.9), Inches(1.8), Inches(5.7), Inches(4.7), RGBColor(0xEE, 0xF6, 0xF4))
     add_text(s, '交付物', Inches(7.2), Inches(2.0), Inches(5), Inches(0.4),
              size=15, bold=True, color=ACCENT)
-    add_text(s, '· 课程论文 Word（约 4100 字，7 章 + 11 篇参考文献）\n\n'
+    add_text(s, '· 课程论文 Word（5481 字、12 页，4 图 3 表 + 11 篇文献）\n\n'
                  '· 答辩 PPT（12 页）\n\n'
                  '· GitHub 仓库：README、可运行代码、requirements.txt、\n'
                  '   examples/（6 张测试图）、results/（结果图）、\n'
@@ -373,7 +374,37 @@ def build():
     add_text(s, '谢谢各位老师，请批评指正。', Inches(0.8), Inches(6.4), Inches(8), Inches(0.4),
              size=15, bold=True, color=ACCENT)
 
+    # 每页讲稿（控制在 6–10 分钟，约每页 35–50 秒）
+    notes = [
+        '开场：各位老师好，我们小组做的是课件第 3 章的目标检测与服装解析。'
+        '题目叫“基于预训练模型的时尚图像服装检测与解析演示系统”，一句话概括就是：输入一张时尚图片，'
+        '输出带检测框和服装分割掩码的图。约 30 秒。',
+        '先说明选题为什么对得上课程：第 3 章讲服装检测和服装解析，课件里正好给了 Faster R-CNN 和 DeepLabV3 的调用示例，'
+        '我们就是把这俩整合成一个能跑、能看的系统。四项交付——论文、PPT、仓库、代码都已完成。约 40 秒。',
+        '背景部分对应讲义 1.4：设计端看趋势、生产端做定位、零售端做推荐，消费者关心“穿得合适又时尚”。'
+        '这些环节的共同底座就是“看得见”和“分得清”。约 40 秒。',
+        '技术这两页是重点也是老师可能追问的地方。检测侧讲清 RPN、RoI 对齐、检测头、多任务损失；'
+        '分割侧讲全卷积、空洞卷积、ASPP。重点强调：VOC 只有 person 一类，所以直接拿它当服装掩码不行，'
+        '这是后面后处理的动机。约 60 秒。',
+        '流程一句话：一张图进来，两路并行，最后在可视化层汇合。四个节点分别是预处理、检测、解析、融合。约 35 秒。',
+        '这一页放代码，突出两个工程细节：分割输入必须按 ImageNet 均值方差标准化；'
+        '服装区域后处理是“肤色 ∪ 发丝”再相减。约 45 秒。',
+        '实验环境说明用纯 CPU，是为了任何人拿到都能复现，有显卡把 device 设成 cuda 就行。'
+        '测试集 6 张、4 类场景。指标都是本机真跑的，没有编。约 40 秒。',
+        '这页看四宫格：检测框准、分割边界连续、融合后脸和腿没被涂色。结论是肤色过滤达到设计目的。约 35 秒。',
+        '这页横向比 6 张，重点指出 04、06 还检出了手提包，说明 COCO 特征对“人+配饰”迁移得不错。约 30 秒。',
+        '分析分四条：检测稳、解析视觉可用、流程可复现、参数可扩展。约 35 秒。',
+        '不足要讲透，这是加分项：语义粒度不够（只有人/背景）、肤色过滤误伤金属色和米色、边界 1–3 像素抖动、多人遮挡没处理。'
+        '对应四条改进：换 LIP/ATR 领域模型、换 Mask R-CNN、换 GrabCut、串属性预测。约 55 秒。',
+        '总结一句话：通用模型知道“这是一个人”，但不知道“这是西装外套配黑色连衣裙”，所以领域数据集和细标签体系是必须的。'
+        '谢谢老师，请批评指正。约 35 秒。',
+    ]
+    for slide, text in zip(prs.slides, notes):
+        slide.notes_slide.notes_text_frame.text = text
+
     out = os.path.join(BASE, '时尚智能-答辩PPT.pptx')
+    if len(sys.argv) > 1:
+        out = sys.argv[1]
     prs.save(out)
     print('已保存：', out, '页数：', len(prs.slides.__iter__.__self__._sldIdLst))
 

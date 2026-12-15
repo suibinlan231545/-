@@ -96,14 +96,14 @@ python detect_and_parse.py --input examples/01_street_suit.jpg --output results
 
 | 测试图 | 分辨率 | 检测结果（置信度） | 衣着占比 | 耗时/s |
 | --- | --- | --- | --- | --- |
-| 01_street_suit | 480×720 | person(0.999) | 0.283 | 2.54 |
-| 02_street_jumpsuit | 667×1000 | person(0.998) | 0.557 | 3.53 |
-| 03_runway_gown | 1152×2048 | person(0.992) | 0.217 | 11.34 |
-| 04_indoor_dress | 320×320 | person(0.979)、handbag(0.979) | 0.027 | 1.24 |
-| 05_street_jersey | 1072×1544 | person(0.999)、handbag(0.959, 0.560) | 0.391 | 6.96 |
-| 06_studio_suit | 320×425 | person(0.999)、handbag(0.976) | 0.330 | 1.55 |
+| 01_street_suit | 480×720 | person(0.999) | 0.283 | 3.06 |
+| 02_street_jumpsuit | 667×1000 | person(0.998) | 0.557 | 4.28 |
+| 03_runway_gown | 1152×2048 | person(0.992) | 0.217 | 13.34 |
+| 04_indoor_dress | 320×320 | person(0.979)、handbag(0.979) | 0.027 | 1.57 |
+| 05_street_jersey | 1072×1544 | person(0.999)、handbag(0.959, 0.560) | 0.391 | 7.96 |
+| 06_studio_suit | 320×425 | person(0.999)、handbag(0.976) | 0.330 | 1.96 |
 
-平均单图耗时 4.5 s，耗时与分辨率近似成正比。
+平均单图耗时 5.4 s，耗时与分辨率近似成正比。
 
 ## 已知局限
 
@@ -121,7 +121,7 @@ python detect_and_parse.py --input examples/01_street_suit.jpg --output results
 
 ## 文档
 
-- 课程论文：`时尚智能-课程论文.docx`（约 4100 字，含 5 幅图 3 张表、11 篇参考文献）
+- 课程论文：`时尚智能-课程论文.docx`（约 5500 字 / 12 页，含 4 幅图 3 张表、11 篇参考文献）
 - 答辩 PPT：`时尚智能-答辩PPT.pptx`（12 页）
 
 重新生成这两份文档：
@@ -136,9 +136,9 @@ python build_ppt.py      # 答辩 PPT
 
 | 成员 | 主要工作 |
 | --- | --- |
-| （姓名 1） | 选题调研、论文撰写、参考文献整理 |
-| （姓名 2） | 检测与分割代码实现、后处理算法调参 |
-| （姓名 3） | 测试图收集、结果可视化、答辩 PPT 与仓库维护 |
+| 史博磊 | 选题调研、论文撰写、参考文献整理 |
+| 孙世全 | 检测与分割代码实现、后处理算法调参 |
+| 匡宇 | 测试图收集、结果可视化、答辩 PPT 与仓库维护 |
 
 ## 说明
 
