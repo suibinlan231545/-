@@ -1,8 +1,12 @@
 # 基于预训练模型的时尚图像服装检测与解析演示系统
 
-> 《时尚智能：理论、技术及应用》课程项目 —— 用 Faster R-CNN 回答"衣服在哪里"，用 DeepLabV3 回答"哪些像素属于人"，再用肤色/发色过滤把人体收缩为衣着区域，最终输出一张"检测框 + 半透明掩码 + 轮廓"的融合结果图。
+> 《时尚智能：理论、技术及应用》课程项目 —— 用 Faster R-CNN 回答“衣服在哪里”，用 DeepLabV3 回答“哪些像素属于人”，再用肤色/发色过滤把人体收缩为衣着区域，最终输出一张“检测框 + 半透明掩码 + 轮廓”的融合结果图，另配一个可直接操作的桌面可视化界面。
 
 ## 效果一览
+
+可视化界面（选择图片 → 一键检测解析 → 切换视图）：
+
+![可视化界面](docs/fig_ui.png)
 
 六张不同风格时尚图像的融合结果（检测框 + 衣着掩码）：
 
@@ -16,17 +20,32 @@
 
 ```
 .
+├── gui_app.py               # 可视化展示界面（tkinter 桌面 GUI）
+├── 启动界面.bat             # Windows 双击启动界面（可选）
 ├── detect_and_parse.py      # 主程序：检测 + 分割 + 融合可视化
 ├── make_gallery.py          # 把多张结果拼成一张总览图
-├── make_figures.py          # 生成流程图与代码截图（论文/PPT 用）
+├── make_figures.py          # 生成流程图与代码截图（论文用）
+├── make_data_fig.py         # 生成数据准备流程图
+├── make_six_row.py          # 生成六图横排对比图
+├── make_ui_shot.py          # 生成界面截图（需要真实桌面会话）
 ├── build_paper.py           # 生成课程论文 Word
 ├── build_ppt.py             # 生成答辩 PPT
+├── build_ppt_script.py      # 生成答辩 PPT 讲解稿 Word
 ├── requirements.txt
 ├── examples/                # 6 张测试图片
 ├── results/                 # 运行输出（融合图 / 四宫格 / 掩码）
-├── docs/                    # 流程图 fig_flow.png、代码截图 fig_code.png
+├── data/                    # 数据清单与标注规范
+│   ├── dataset_manifest.csv
+│   ├── annotation_guide.md
+│   └── fp300/               # 扩展数据集：Fashionpedia 300 张带框标注图片
+│       ├── images/          # fp_0001.jpg ～ fp_0300.jpg
+│       ├── annotations_coco.json
+│       ├── dataset_manifest.csv
+│       └── README.md
+├── docs/                    # 流程图、代码截图、仓库截图、界面截图、数据流程图
 ├── 时尚智能-课程论文.docx
-└── 时尚智能-答辩PPT.pptx
+├── 时尚智能-答辩PPT.pptx
+└── 时尚智能-答辩PPT讲解稿.docx
 ```
 
 ## 快速开始
@@ -35,17 +54,43 @@
 # 1. 安装依赖（CPU 版即可，无需显卡）
 pip install -r requirements.txt
 
-# 2. 批量处理 examples/ 下所有图片
+# 2. 启动可视化界面（推荐演示用）
+python gui_app.py
+
+# 3. 或者用命令行批量处理 examples/ 下所有图片
 python detect_and_parse.py --input examples --output results
 
-# 3. 生成总览图
+# 4. 生成总览图
 python make_gallery.py --results results --out results/gallery_fused.jpg --cols 3
 
-# 4. 处理单张图片
+# 5. 处理单张图片
 python detect_and_parse.py --input examples/01_street_suit.jpg --output results
 ```
 
 首次运行会自动下载预训练权重（Faster R-CNN 约 160 MB，DeepLabV3 约 230 MB），之后走本地缓存。
+
+## 可视化展示界面（桌面 GUI）
+
+`gui_app.py` 用 Python 自带的 tkinter 编写，不需要额外安装界面库，Windows / macOS / Linux 通用。
+
+### 怎么用（三步）
+
+1. **安装依赖（首次一次）**：在项目目录执行 `pip install -r requirements.txt`
+2. **启动界面**：执行 `python gui_app.py`（Windows 也可以直接双击 `启动界面.bat`）
+3. **操作**：
+   - 点「① 选择图片」选一张本地图片（启动时已自动载入示例图 `examples/01_street_suit.jpg`，也可以直接点运行）；
+   - 点「② 开始检测与解析」，等待右侧出现结果（首次会下载权重，之后加载约 10 秒；纯 CPU 单图约 2～13 秒）；
+   - 在「视图」下拉框切换：**融合结果 / 四宫格对比 / 衣着掩码**，结果图会随窗口自适应缩放。
+
+结果自动保存到 `results/`：`{原图名}_fused.jpg`（融合结果）、`{原图名}_panel.jpg`（四宫格）、`{原图名}_mask.png`（衣着掩码）。底部状态栏显示检测到的类别与置信度、衣着像素占 person 比例、推理耗时与保存位置。
+
+### 小提示
+
+- 首次点击「开始检测与解析」会自动下载约 390 MB 权重，需要联网并耐心等待；之后走本地缓存。
+- 有 NVIDIA 显卡会自动使用 CUDA，没有显卡也能用 CPU 跑。
+- 只想先看界面效果、不想等模型加载：执行 `python gui_app.py --preview`，会直接读取 `results/01_street_suit_*` 的已有结果填到界面上。
+- 键盘回车键等同于点击「开始检测与解析」。
+- 若提示 `No module named 'torch'` 或 `'cv2'`，说明当前 Python 还没装依赖，请用同一个 Python 执行 `pip install -r requirements.txt`。
 
 ### 命令行参数
 
@@ -57,15 +102,31 @@ python detect_and_parse.py --input examples/01_street_suit.jpg --output results
 | `--device` | `auto` | `auto` / `cpu` / `cuda`，有显卡时自动切换 |
 | `--no-panel` | 关闭 | 不输出 2×2 四宫格对比图 |
 
-### 输出文件
+## 数据准备与标注
 
-每张输入图片会产生三个文件：
+本项目采用公开预训练模型做**零训练推理**，6 张测试图只作测试与人工核对，不参与模型训练。数据准备分五步（详见 `docs/fig_data.png` 与 `data/annotation_guide.md`）：
 
-- `{name}_fused.jpg` —— 融合结果：检测框 + 橙色半透明衣着掩码 + 轮廓 + 类别图例
-- `{name}_panel.jpg` —— 2×2 对比图：(a) 原图 (b) 检测 (c) 语义分割 (d) 融合
-- `{name}_mask.png` —— 二值衣着掩码（白色为衣着区域）
+1. **收集**：从公开渠道选取 6 张不同场景的时尚穿搭图，覆盖街头（3 张）、秀场、室内、棚拍 4 类场景。
+2. **清洗整理**：统一命名为 `01`～`06` 加英文描述，统一为 JPG，逐张核对可读、无重复。
+3. **人工打标**：
+   - 检测框用 **LabelImg**：按 `W` 拉矩形框，框紧目标、贴边不留白；人物标 `person`、手提包标 `handbag`，存为 VOC XML；
+   - 服饰多边形用 **LabelMe**：沿衣物边缘描点，标 外套 / 连衣裙 / 上衣 / 下装 / 连体裤 / 鞋 / 包，存为 JSON；
+   - 质检由另一名成员交叉互查。
+4. **格式转换**：检测框 → COCO JSON / VOC XML；多边形 JSON → 掩码 PNG（像素值即类别编号）。
+5. **划分与输入**：6 张全部作为测试集；检测输入做 RGB + ToTensor，分割输入另做 ImageNet 均值方差标准化。
 
-终端会打印每张图的检测类别与置信度、衣着像素占 person 区域的比例、单图耗时。
+数据清单见 [`data/dataset_manifest.csv`](data/dataset_manifest.csv)，标注规范见 [`data/annotation_guide.md`](data/annotation_guide.md)。
+
+### 扩展数据集（300 张）
+
+在原有 6 张自采演示图之外，另加入了 **300 张 Fashionpedia 验证集图片**（来自 ModelScope `AI-ModelScope/fashionpedia`，许可证 CC BY 4.0），存放在 `data/fp300/`：
+
+- `data/fp300/images/`：`fp_0001.jpg`～`fp_0300.jpg`，共 300 张，全部为人物穿搭图；
+- `data/fp300/annotations_coco.json`：COCO 格式标注，共 2449 个检测框，涵盖 Fashionpedia 的 46 类服饰/配饰/服装细节标签（如 dress、shoe、bag、top 等）；
+- `data/fp300/dataset_manifest.csv`：每张图的尺寸、目标数、类别与粗分类标签；
+- `data/fp300/README.md`：来源、许可、字段说明与使用方式。
+
+说明：这 300 张的标注来自 Fashionpedia 官方标注，不是我们手工重新打标；它们用于扩大数据规模、做后续训练/测试，论文和 PPT 中现有的 6 张自采图实测指标仍只对应那 6 张图。若答辩需要讲“几百张数据”，可以说数据集规模为 306 张（6 张自采演示图 + 300 张公开标注扩展图）。
 
 ## 技术方案
 
@@ -80,7 +141,7 @@ python detect_and_parse.py --input examples/01_street_suit.jpg --output results
 
 合并后开运算去噪、膨胀 2 像素保护，再从 `person` 掩码中减去，得到衣着区域。
 
-**可视化**：`rectangle` 画框（按类别配色）+ `addWeighted` 以 0.45 权重叠加橙色掩码 + `findContours` 描边 + 左下角类别统计图例，线宽与字号随图像尺寸自适应。
+**可视化**：`rectangle` 画框（按类别配色）+ `addWeighted` 以 0.45 权重叠加橙色掩码 + `findContours` 描边 + 左下角类别统计图例，线宽与字号随图像尺寸自适应。图形界面在此基础上增加左右对照、视图切换与结果自动保存。
 
 ## 实验环境与结果
 
@@ -107,7 +168,7 @@ python detect_and_parse.py --input examples/01_street_suit.jpg --output results
 
 ## 已知局限
 
-1. **语义粒度不足**：VOC 只有 20 类，只能区分"人 / 背景"，无法输出上衣、裤子、裙、鞋等细分类别，与真正的服装解析仍有差距。
+1. **语义粒度不足**：VOC 只有 20 类，只能区分“人 / 背景”，无法输出上衣、裤子、裙、鞋等细分类别，与真正的服装解析仍有差距。
 2. **肤色过滤会误伤**：香槟金、米色等接近肤色区间的服装高光会被误删，导致掩码碎片化（03 号礼服、04 号长裙较明显）。
 3. **边界粗糙**：DeepLabV3 输出步长为 8，边缘存在 1～3 像素抖动。
 4. **多人遮挡**：VOC 模型对相互遮挡的人物容易产生粘连掩码，因此未纳入多人测试图。
@@ -117,27 +178,33 @@ python detect_and_parse.py --input examples/01_street_suit.jpg --output results
 - 换用 LIP / ATR / CIHP 数据集训练的解析模型（SCHP、Graphonomy），直接输出 20 类以上服饰标签；
 - 用 Mask R-CNN 替代检测模型，每个目标自带独立掩码，天然处理多人场景；
 - 用颜色聚类或 GrabCut 替代固定 HSV 阈值，减少对米色/金属色服装的误伤；
-- 串联"检测 → 解析 → 属性预测"，形成完整的时尚分析链路。
+- 串联“检测 → 解析 → 属性预测”，形成完整的时尚分析链路。
 
 ## 文档
 
-- 课程论文：`时尚智能-课程论文.docx`（约 5500 字 / 12 页，含 4 幅图 3 张表、11 篇参考文献）
-- 答辩 PPT：`时尚智能-答辩PPT.pptx`（12 页）
+- 课程论文：`时尚智能-课程论文.docx`（5746 字 / 12 页，含 4 幅图 3 张表、11 篇参考文献）
+- 答辩 PPT：`时尚智能-答辩PPT.pptx`（12 页，含数据准备、GitHub 仓库截图、可视化界面三页，每页带讲稿备注）
+- 答辩讲解稿：`时尚智能-答辩PPT讲解稿.docx`（按 12 页顺序整理，约 8～9 分钟，附 4 个备答问题）
+- 流程图 / 截图：`docs/` 下 `fig_flow.png`（系统流程）、`fig_code.png`（关键代码）、`fig_data.png`（数据准备与打标流程）、`repo_github.png`（GitHub 仓库截图）、`fig_ui.png`（界面截图）、`fig_six_row.png`（六图横排对比）
 
-重新生成这两份文档：
+重新生成文档与配图：
 
 ```bash
-python make_figures.py   # 流程图 + 代码截图
-python build_paper.py    # 论文 Word
-python build_ppt.py      # 答辩 PPT
+python make_figures.py     # 流程图 + 代码截图（需要 matplotlib）
+python make_data_fig.py    # 数据准备流程图（需要 matplotlib）
+python make_six_row.py     # 六图横排对比（需要 pillow）
+python build_paper.py      # 论文 Word
+python build_ppt.py        # 答辩 PPT
+python build_ppt_script.py # 答辩讲解稿 Word
+python make_ui_shot.py     # 界面截图（需要 tkinter 与真实桌面会话）
 ```
 
 ## 小组分工
 
 | 成员 | 主要工作 |
 | --- | --- |
-| 史博磊 | 选题调研、论文撰写、参考文献整理 |
-| 孙世全 | 检测与分割代码实现、后处理算法调参 |
+| 史博磊 | 检测与分割代码实现、后处理算法调参 |
+| 孙世全 | 选题调研、论文撰写、参考文献整理 |
 | 匡宇 | 测试图收集、结果可视化、答辩 PPT 与仓库维护 |
 
 ## 说明
