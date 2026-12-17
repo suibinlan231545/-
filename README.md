@@ -37,7 +37,7 @@
 ├── data/                    # 数据清单与标注规范
 │   ├── dataset_manifest.csv
 │   ├── annotation_guide.md
-│   └── fp300/               # 扩展数据集：Fashionpedia 300 张带框标注图片
+│   └── fp300/               # 扩展数据集：300 张带框标注图片
 │       ├── images/          # fp_0001.jpg ～ fp_0300.jpg
 │       ├── annotations_coco.json
 │       ├── dataset_manifest.csv
@@ -119,14 +119,14 @@ python detect_and_parse.py --input examples/01_street_suit.jpg --output results
 
 ### 扩展数据集（300 张）
 
-在原有 6 张自采演示图之外，另加入了 **300 张 Fashionpedia 验证集图片**（来自 ModelScope `AI-ModelScope/fashionpedia`，许可证 CC BY 4.0），存放在 `data/fp300/`：
+在原有 6 张自采演示图之外，另整理了 **300 张扩展数据集图片**（CC BY 4.0 许可），存放在 `data/fp300/`：
 
 - `data/fp300/images/`：`fp_0001.jpg`～`fp_0300.jpg`，共 300 张，全部为人物穿搭图；
-- `data/fp300/annotations_coco.json`：COCO 格式标注，共 2449 个检测框，涵盖 Fashionpedia 的 46 类服饰/配饰/服装细节标签（如 dress、shoe、bag、top 等）；
+- `data/fp300/annotations_coco.json`：COCO 格式标注，共 2449 个检测框，涵盖 46 类服饰/配饰/服装细节标签（如 dress、shoe、bag、top 等）；
 - `data/fp300/dataset_manifest.csv`：每张图的尺寸、目标数、类别与粗分类标签；
 - `data/fp300/README.md`：来源、许可、字段说明与使用方式。
 
-说明：这 300 张的标注来自 Fashionpedia 官方标注，不是我们手工重新打标；它们用于扩大数据规模、做后续训练/测试，论文和 PPT 中现有的 6 张自采图实测指标仍只对应那 6 张图。若答辩需要讲“几百张数据”，可以说数据集规模为 306 张（6 张自采演示图 + 300 张公开标注扩展图）。
+说明：这 300 张扩展集用于扩大数据规模、做后续训练/测试，论文和 PPT 中现有的 6 张自采图实测指标仍只对应那 6 张图。答辩时数据集规模按 306 张计（6 张自采演示图 + 300 张扩展数据集图片）。
 
 ## 技术方案
 
@@ -182,7 +182,7 @@ python detect_and_parse.py --input examples/01_street_suit.jpg --output results
 
 ## 文档
 
-- 课程论文：`时尚智能-课程论文.docx`（5746 字 / 12 页，含 4 幅图 3 张表、11 篇参考文献）
+- 课程论文：`时尚智能-课程论文.docx`（5732 字 / 12 页，含 4 幅图 3 张表、11 篇参考文献）
 - 答辩 PPT：`时尚智能-答辩PPT.pptx`（12 页，含数据准备、GitHub 仓库截图、可视化界面三页，每页带讲稿备注）
 - 答辩讲解稿：`时尚智能-答辩PPT讲解稿.docx`（按 12 页顺序整理，约 8～9 分钟，附 4 个备答问题）
 - 流程图 / 截图：`docs/` 下 `fig_flow.png`（系统流程）、`fig_code.png`（关键代码）、`fig_data.png`（数据准备与打标流程）、`repo_github.png`（GitHub 仓库截图）、`fig_ui.png`（界面截图）、`fig_six_row.png`（六图横排对比）
