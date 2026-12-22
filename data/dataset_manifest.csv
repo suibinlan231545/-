@@ -1,0 +1,7 @@
+编号,文件名,场景类别,分辨率,画面内容,检测框标注,解析多边形标签
+01,01_street_suit.jpg,街头,480x720,米白西装外套 + 黑色连衣裙 + 黑色高跟鞋,person,外套;连衣裙;鞋
+02,02_street_jumpsuit.jpg,街头,667x1000,橙色无袖连体工装 + 橙色运动鞋,person,连体裤;鞋
+03,03_runway_gown.jpg,秀场,1152x2048,香槟金亮片鱼尾礼服长裙,person,礼服长裙
+04,04_indoor_dress.jpg,室内,320x320,粉色波点长裙 + 黑色手提包,person;handbag,连衣裙;鞋;手提包
+05,05_street_jersey.jpg,街头,1072x1544,白色球衣风套装 + 大号手提包,person;handbag,上衣;下装;鞋;手提包
+06,06_studio_suit.jpg,棚拍,320x425,黑色长袖上衣 + 黑色下装 + 黑色高跟鞋 + 黑色手提包,person;handbag,上衣;下装;鞋;手提包

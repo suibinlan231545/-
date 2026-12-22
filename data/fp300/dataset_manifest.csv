@@ -1,0 +1,301 @@
+﻿编号,文件名,来源,原图ID,宽,高,目标数,标注类别,粗分类
+0001,fp_0001.jpg,Fashionpedia val,18212,682,1024,13,"coat; lapel; sleeve; pocket; top, t-shirt, sweatshirt; neckline; pants; shoe; applique",上衣; 下装; 外套; 服装细节; 鞋
+0002,fp_0002.jpg,Fashionpedia val,13318,682,1024,4,sleeve; shoe; neckline; dress,服装细节; 连衣裙; 鞋
+0003,fp_0003.jpg,Fashionpedia val,19795,681,1024,11,"coat; lapel; pocket; sleeve; pants; shirt, blouse; neckline; shoe",上衣; 下装; 外套; 服装细节; 鞋
+0004,fp_0004.jpg,Fashionpedia val,20310,806,1024,5,dress; neckline; umbrella; shoe,服装细节; 连衣裙; 配饰; 鞋
+0005,fp_0005.jpg,Fashionpedia val,16331,1024,683,18,"pocket; neckline; hood; zipper; hat; jacket; collar; sleeve; top, t-shirt, sweatshirt; pants; shoe",上衣; 下装; 外套; 服装细节; 配饰; 鞋
+0006,fp_0006.jpg,Fashionpedia val,17847,682,1024,8,"shoe; sleeve; neckline; dress; ruffle; bag, wallet",包; 服装细节; 连衣裙; 鞋
+0007,fp_0007.jpg,Fashionpedia val,18043,1024,683,8,pants; jacket; sleeve; zipper; collar,下装; 外套; 服装细节
+0008,fp_0008.jpg,Fashionpedia val,17258,680,1024,7,"sleeve; neckline; top, t-shirt, sweatshirt; bead; shoe",上衣; 服装细节; 鞋
+0009,fp_0009.jpg,Fashionpedia val,17811,683,1024,8,"shoe; collar; dress; belt; buckle; bag, wallet; headband, head covering, hair accessory",包; 服装细节; 连衣裙; 配饰; 鞋
+0010,fp_0010.jpg,Fashionpedia val,20712,682,1024,15,"sleeve; lapel; glove; pants; coat; bag, wallet; top, t-shirt, sweatshirt; glasses; shoe; sock",上衣; 下装; 包; 外套; 服装细节; 配饰; 鞋; 鞋袜
+0011,fp_0011.jpg,Fashionpedia val,18282,682,1024,10,"glasses; dress; pocket; sleeve; watch; shoe; bag, wallet; collar",包; 服装细节; 连衣裙; 配饰; 鞋
+0012,fp_0012.jpg,Fashionpedia val,15743,683,1024,7,"pants; top, t-shirt, sweatshirt; sleeve; shoe; neckline",上衣; 下装; 服装细节; 鞋
+0013,fp_0013.jpg,Fashionpedia val,16721,682,1024,5,sweater; pants; sleeve; neckline,上衣; 下装; 服装细节
+0014,fp_0014.jpg,Fashionpedia val,9873,682,1024,10,skirt; jacket; sleeve; pocket; lapel; shoe,下装; 外套; 服装细节; 鞋
+0015,fp_0015.jpg,Fashionpedia val,19551,681,1024,8,glove; jumpsuit; shoe; sleeve; neckline,服装细节; 连体裤; 配饰; 鞋
+0016,fp_0016.jpg,Fashionpedia val,13445,678,1024,17,"shoe; pocket; pants; scarf; jacket; bag, wallet; belt; buckle; sleeve; zipper; collar",下装; 包; 外套; 服装细节; 配饰; 鞋
+0017,fp_0017.jpg,Fashionpedia val,9347,682,1024,5,"top, t-shirt, sweatshirt; sleeve; skirt; neckline",上衣; 下装; 服装细节
+0018,fp_0018.jpg,Fashionpedia val,10404,632,1024,8,"shoe; skirt; sleeve; top, t-shirt, sweatshirt; neckline; glasses",上衣; 下装; 服装细节; 配饰; 鞋
+0019,fp_0019.jpg,Fashionpedia val,13077,681,1024,11,"sweater; shirt, blouse; collar; sleeve; skirt; sock; shoe; neckline",上衣; 下装; 服装细节; 鞋; 鞋袜
+0020,fp_0020.jpg,Fashionpedia val,18443,680,1024,6,dress; sleeve; neckline; shoe,服装细节; 连衣裙; 鞋
+0021,fp_0021.jpg,Fashionpedia val,12084,682,1024,14,"top, t-shirt, sweatshirt; neckline; pocket; epaulette; sleeve; pants; shoe; jacket; lapel",上衣; 下装; 外套; 服装细节; 鞋
+0022,fp_0022.jpg,Fashionpedia val,9147,834,1024,10,"glasses; top, t-shirt, sweatshirt; neckline; skirt; bag, wallet; jacket; lapel; sleeve; pocket",上衣; 下装; 包; 外套; 服装细节; 配饰
+0023,fp_0023.jpg,Fashionpedia val,18987,633,1024,7,"top, t-shirt, sweatshirt; sleeve; neckline; pants; shoe",上衣; 下装; 服装细节; 鞋
+0024,fp_0024.jpg,Fashionpedia val,16610,681,1024,11,"shoe; pants; rivet; pocket; zipper; top, t-shirt, sweatshirt; neckline; glasses",上衣; 下装; 服装细节; 配饰; 鞋
+0025,fp_0025.jpg,Fashionpedia val,19873,683,1024,8,shoe; dress; neckline; coat; sleeve; collar,外套; 服装细节; 连衣裙; 鞋
+0026,fp_0026.jpg,Fashionpedia val,15229,683,1024,16,"sock; shoe; pants; coat; shirt, blouse; epaulette; sleeve; belt; pocket; lapel; collar",上衣; 下装; 外套; 服装细节; 配饰; 鞋; 鞋袜
+0027,fp_0027.jpg,Fashionpedia val,19496,682,1024,4,dress; neckline; shoe,服装细节; 连衣裙; 鞋
+0028,fp_0028.jpg,Fashionpedia val,9394,1024,680,9,"shirt, blouse; shoe; collar; pocket; shorts; glasses",上衣; 下装; 服装细节; 配饰; 鞋
+0029,fp_0029.jpg,Fashionpedia val,15504,655,1024,5,"bag, wallet; shoe; dress; neckline",包; 服装细节; 连衣裙; 鞋
+0030,fp_0030.jpg,Fashionpedia val,19219,1024,682,4,dress; shoe; neckline,服装细节; 连衣裙; 鞋
+0031,fp_0031.jpg,Fashionpedia val,15559,1024,819,8,"top, t-shirt, sweatshirt; neckline; shorts; shirt, blouse; shoe; sock",上衣; 下装; 服装细节; 鞋; 鞋袜
+0032,fp_0032.jpg,Fashionpedia val,15738,682,1024,5,"top, t-shirt, sweatshirt; skirt; shoe; neckline",上衣; 下装; 服装细节; 鞋
+0033,fp_0033.jpg,Fashionpedia val,18008,682,1024,13,"neckline; jacket; top, t-shirt, sweatshirt; sleeve; pocket; collar; shorts; bag, wallet; shoe; glasses",上衣; 下装; 包; 外套; 服装细节; 配饰; 鞋
+0034,fp_0034.jpg,Fashionpedia val,12791,768,1024,5,"top, t-shirt, sweatshirt; shorts; neckline; shoe",上衣; 下装; 服装细节; 鞋
+0035,fp_0035.jpg,Fashionpedia val,20297,1024,683,7,"top, t-shirt, sweatshirt; headband, head covering, hair accessory; watch; neckline; shorts; shoe",上衣; 下装; 服装细节; 配饰; 鞋
+0036,fp_0036.jpg,Fashionpedia val,15843,680,1024,8,"top, t-shirt, sweatshirt; neckline; sleeve; shorts; pocket; shoe",上衣; 下装; 服装细节; 鞋
+0037,fp_0037.jpg,Fashionpedia val,15890,633,1024,6,neckline; sleeve; dress; shoe; ruffle,服装细节; 连衣裙; 鞋
+0038,fp_0038.jpg,Fashionpedia val,20572,679,1024,11,"belt; buckle; watch; bag, wallet; ruffle; shoe; dress; lapel",包; 服装细节; 连衣裙; 配饰; 鞋
+0039,fp_0039.jpg,Fashionpedia val,18418,1024,683,9,"glasses; top, t-shirt, sweatshirt; sleeve; pocket; shorts; neckline",上衣; 下装; 服装细节; 配饰
+0040,fp_0040.jpg,Fashionpedia val,19394,1024,699,10,"tights, stockings; skirt; pocket; zipper; top, t-shirt, sweatshirt; neckline; jacket; sleeve; lapel",上衣; 下装; 外套; 服装细节; 鞋袜
+0041,fp_0041.jpg,Fashionpedia val,17557,688,1024,9,"shoe; skirt; watch; bag, wallet; top, t-shirt, sweatshirt; neckline; sleeve",上衣; 下装; 包; 服装细节; 配饰; 鞋
+0042,fp_0042.jpg,Fashionpedia val,11125,1024,682,10,"pants; sleeve; neckline; top, t-shirt, sweatshirt; coat; pocket; collar",上衣; 下装; 外套; 服装细节
+0043,fp_0043.jpg,Fashionpedia val,19450,712,1024,9,"dress; collar; sleeve; zipper; tights, stockings; shoe",服装细节; 连衣裙; 鞋; 鞋袜
+0044,fp_0044.jpg,Fashionpedia val,18509,633,1024,5,neckline; sleeve; dress; shoe,服装细节; 连衣裙; 鞋
+0045,fp_0045.jpg,Fashionpedia val,12344,682,1024,18,"shorts; pocket; rivet; zipper; top, t-shirt, sweatshirt; neckline; jacket; collar; sleeve",上衣; 下装; 外套; 服装细节
+0046,fp_0046.jpg,Fashionpedia val,11122,546,1024,5,"dress; neckline; shoe; headband, head covering, hair accessory",服装细节; 连衣裙; 配饰; 鞋
+0047,fp_0047.jpg,Fashionpedia val,16962,1024,683,11,"top, t-shirt, sweatshirt; sleeve; zipper; pocket; neckline; hood; glasses; jacket",上衣; 外套; 服装细节; 配饰
+0048,fp_0048.jpg,Fashionpedia val,9709,683,1024,11,"top, t-shirt, sweatshirt; neckline; sleeve; pants; pocket; rivet; shoe",上衣; 下装; 服装细节; 鞋
+0049,fp_0049.jpg,Fashionpedia val,12251,1024,680,14,"hat; collar; sleeve; shirt, blouse; neckline; top, t-shirt, sweatshirt; buckle; pocket; zipper; shorts; belt",上衣; 下装; 服装细节; 配饰
+0050,fp_0050.jpg,Fashionpedia val,19931,683,1024,6,dress; sleeve; collar; ruffle; shoe,服装细节; 连衣裙; 鞋
+0051,fp_0051.jpg,Fashionpedia val,11284,1024,1024,9,"glasses; glove; coat; sleeve; lapel; pants; fringe; bag, wallet",下装; 包; 外套; 服装细节; 配饰
+0052,fp_0052.jpg,Fashionpedia val,15347,683,1024,9,shoe; zipper; sleeve; dress; neckline,服装细节; 连衣裙; 鞋
+0053,fp_0053.jpg,Fashionpedia val,11813,478,1024,4,"dress; neckline; bag, wallet; shoe",包; 服装细节; 连衣裙; 鞋
+0054,fp_0054.jpg,Fashionpedia val,15531,683,1024,11,"shoe; pants; pocket; belt; top, t-shirt, sweatshirt; sleeve; neckline; headband, head covering, hair accessory",上衣; 下装; 服装细节; 配饰; 鞋
+0055,fp_0055.jpg,Fashionpedia val,9082,550,1024,11,"top, t-shirt, sweatshirt; applique; neckline; pants; pocket; rivet",上衣; 下装; 服装细节
+0056,fp_0056.jpg,Fashionpedia val,16732,682,1024,5,"shoe; dress; neckline; bag, wallet",包; 服装细节; 连衣裙; 鞋
+0057,fp_0057.jpg,Fashionpedia val,19856,682,1024,5,"neckline; sleeve; dress; bag, wallet",包; 服装细节; 连衣裙
+0058,fp_0058.jpg,Fashionpedia val,8935,677,1024,10,coat; glasses; sleeve; hood; shoe; lapel; pocket,外套; 服装细节; 配饰; 鞋
+0059,fp_0059.jpg,Fashionpedia val,18553,1024,682,10,"hat; top, t-shirt, sweatshirt; neckline; skirt; coat; sleeve; lapel; pocket",上衣; 下装; 外套; 服装细节; 配饰
+0060,fp_0060.jpg,Fashionpedia val,15891,1024,683,5,dress; shoe; neckline; sleeve,服装细节; 连衣裙; 鞋
+0061,fp_0061.jpg,Fashionpedia val,11508,682,1024,4,dress; ruffle; shoe,服装细节; 连衣裙; 鞋
+0062,fp_0062.jpg,Fashionpedia val,9717,682,1024,6,neckline; sleeve; dress; shoe,服装细节; 连衣裙; 鞋
+0063,fp_0063.jpg,Fashionpedia val,10202,682,1024,7,dress; coat; collar; sleeve; pocket; neckline,外套; 服装细节; 连衣裙
+0064,fp_0064.jpg,Fashionpedia val,11127,681,1024,10,"rivet; pocket; zipper; pants; shoe; top, t-shirt, sweatshirt; neckline",上衣; 下装; 服装细节; 鞋
+0065,fp_0065.jpg,Fashionpedia val,12000,683,1024,7,dress; sleeve; neckline; applique; shoe,服装细节; 连衣裙; 鞋
+0066,fp_0066.jpg,Fashionpedia val,12704,704,1024,9,"top, t-shirt, sweatshirt; neckline; sleeve; ribbon; skirt; bag, wallet; shoe",上衣; 下装; 包; 服装细节; 鞋
+0067,fp_0067.jpg,Fashionpedia val,11849,812,1024,7,"neckline; sleeve; pants; top, t-shirt, sweatshirt; shoe",上衣; 下装; 服装细节; 鞋
+0068,fp_0068.jpg,Fashionpedia val,8947,1024,680,6,shoe; dress; neckline; bow,服装细节; 连衣裙; 鞋
+0069,fp_0069.jpg,Fashionpedia val,13037,683,1024,7,"shoe; shorts; shirt, blouse; sleeve; collar",上衣; 下装; 服装细节; 鞋
+0070,fp_0070.jpg,Fashionpedia val,20470,1024,683,8,"shoe; shorts; top, t-shirt, sweatshirt; sleeve; neckline; headband, head covering, hair accessory; bag, wallet",上衣; 下装; 包; 服装细节; 配饰; 鞋
+0071,fp_0071.jpg,Fashionpedia val,15474,633,1024,5,"skirt; top, t-shirt, sweatshirt; neckline; shoe",上衣; 下装; 服装细节; 鞋
+0072,fp_0072.jpg,Fashionpedia val,9927,682,1024,7,belt; dress; shoe; neckline; pocket,服装细节; 连衣裙; 配饰; 鞋
+0073,fp_0073.jpg,Fashionpedia val,11381,679,1024,9,"top, t-shirt, sweatshirt; sleeve; cardigan; bag, wallet; pants; shoe; neckline",上衣; 下装; 包; 服装细节; 鞋
+0074,fp_0074.jpg,Fashionpedia val,17085,683,1024,3,"neckline; top, t-shirt, sweatshirt; skirt",上衣; 下装; 服装细节
+0075,fp_0075.jpg,Fashionpedia val,13011,629,1024,3,"jumpsuit; neckline; bag, wallet",包; 服装细节; 连体裤
+0076,fp_0076.jpg,Fashionpedia val,17087,633,1024,7,pants; jacket; sleeve; lapel; shoe,下装; 外套; 服装细节; 鞋
+0077,fp_0077.jpg,Fashionpedia val,11340,683,1024,15,"shoe; sock; pants; top, t-shirt, sweatshirt; sleeve; pocket; neckline; collar; jacket",上衣; 下装; 外套; 服装细节; 鞋; 鞋袜
+0078,fp_0078.jpg,Fashionpedia val,12948,633,1024,5,dress; neckline; shoe; bead,服装细节; 连衣裙; 鞋
+0079,fp_0079.jpg,Fashionpedia val,17910,1024,683,7,"sleeve; ribbon; dress; neckline; bag, wallet; shoe",包; 服装细节; 连衣裙; 鞋
+0080,fp_0080.jpg,Fashionpedia val,16686,1024,680,5,"top, t-shirt, sweatshirt; skirt; neckline; shoe",上衣; 下装; 服装细节; 鞋
+0081,fp_0081.jpg,Fashionpedia val,13543,682,1024,11,"top, t-shirt, sweatshirt; pants; sleeve; jacket; lapel; neckline; ribbon; pocket",上衣; 下装; 外套; 服装细节
+0082,fp_0082.jpg,Fashionpedia val,18111,880,1024,8,shoe; coat; collar; sleeve; belt; buckle,外套; 服装细节; 配饰; 鞋
+0083,fp_0083.jpg,Fashionpedia val,12785,644,1024,9,pants; shoe; belt; sleeve; neckline; dress; jacket,下装; 外套; 服装细节; 连衣裙; 配饰; 鞋
+0084,fp_0084.jpg,Fashionpedia val,11070,683,1024,4,shoe; neckline; dress,服装细节; 连衣裙; 鞋
+0085,fp_0085.jpg,Fashionpedia val,12854,681,1024,11,"dress; zipper; headband, head covering, hair accessory; shoe; flower; neckline; sleeve",服装细节; 连衣裙; 配饰; 鞋
+0086,fp_0086.jpg,Fashionpedia val,13584,682,1024,7,"glasses; neckline; top, t-shirt, sweatshirt; shorts; bag, wallet; shoe",上衣; 下装; 包; 服装细节; 配饰; 鞋
+0087,fp_0087.jpg,Fashionpedia val,16431,819,1024,7,"top, t-shirt, sweatshirt; neckline; sleeve; pants; shoe",上衣; 下装; 服装细节; 鞋
+0088,fp_0088.jpg,Fashionpedia val,20405,819,1024,5,dress; neckline; belt; shoe,服装细节; 连衣裙; 配饰; 鞋
+0089,fp_0089.jpg,Fashionpedia val,17958,683,1024,6,"coat; hood; glasses; sleeve; bag, wallet",包; 外套; 服装细节; 配饰
+0090,fp_0090.jpg,Fashionpedia val,10811,683,1024,6,"shoe; skirt; sleeve; top, t-shirt, sweatshirt; neckline",上衣; 下装; 服装细节; 鞋
+0091,fp_0091.jpg,Fashionpedia val,16500,683,1024,6,"neckline; dress; belt; bag, wallet; shoe",包; 服装细节; 连衣裙; 配饰; 鞋
+0092,fp_0092.jpg,Fashionpedia val,16110,683,1024,7,shoe; sleeve; belt; jumpsuit; neckline,服装细节; 连体裤; 配饰; 鞋
+0093,fp_0093.jpg,Fashionpedia val,13482,682,1024,6,"dress; sleeve; neckline; bag, wallet; watch",包; 服装细节; 连衣裙; 配饰
+0094,fp_0094.jpg,Fashionpedia val,9791,682,1024,17,"shoe; tights, stockings; coat; lapel; sleeve; belt; buckle; skirt; top, t-shirt, sweatshirt; collar; neckline; bag, wallet",上衣; 下装; 包; 外套; 服装细节; 配饰; 鞋; 鞋袜
+0095,fp_0095.jpg,Fashionpedia val,20008,683,1024,9,"shoe; pants; pocket; top, t-shirt, sweatshirt; sleeve; neckline",上衣; 下装; 服装细节; 鞋
+0096,fp_0096.jpg,Fashionpedia val,19841,1024,682,7,"shorts; pocket; top, t-shirt, sweatshirt; sleeve; neckline",上衣; 下装; 服装细节
+0097,fp_0097.jpg,Fashionpedia val,10208,1024,506,4,"skirt; neckline; top, t-shirt, sweatshirt; headband, head covering, hair accessory",上衣; 下装; 服装细节; 配饰
+0098,fp_0098.jpg,Fashionpedia val,19670,681,1024,7,skirt; sweater; sleeve; neckline; shoe,上衣; 下装; 服装细节; 鞋
+0099,fp_0099.jpg,Fashionpedia val,18908,1024,678,14,"shoe; tights, stockings; pocket; pants; sleeve; collar; jacket; zipper; neckline; top, t-shirt, sweatshirt",上衣; 下装; 外套; 服装细节; 鞋; 鞋袜
+0100,fp_0100.jpg,Fashionpedia val,10203,684,1024,5,dress; neckline; shoe; bead,服装细节; 连衣裙; 鞋
+0101,fp_0101.jpg,Fashionpedia val,9048,682,1024,15,"sleeve; shorts; rivet; neckline; top, t-shirt, sweatshirt",上衣; 下装; 服装细节
+0102,fp_0102.jpg,Fashionpedia val,20075,1024,682,8,"shoe; dress; belt; sleeve; bag, wallet; scarf; neckline",包; 服装细节; 连衣裙; 配饰; 鞋
+0103,fp_0103.jpg,Fashionpedia val,18943,683,1024,9,"top, t-shirt, sweatshirt; sleeve; neckline; glasses; bag, wallet; shoe; pants",上衣; 下装; 包; 服装细节; 配饰; 鞋
+0104,fp_0104.jpg,Fashionpedia val,19659,1024,668,8,sleeve; jacket; sweater; pocket; skirt; scarf; hood,上衣; 下装; 外套; 服装细节; 配饰
+0105,fp_0105.jpg,Fashionpedia val,16953,683,1024,10,"bag, wallet; glasses; pants; top, t-shirt, sweatshirt; scarf; pocket; sleeve; neckline; headband, head covering, hair accessory",上衣; 下装; 包; 服装细节; 配饰
+0106,fp_0106.jpg,Fashionpedia val,9575,683,1024,9,"tights, stockings; sleeve; coat; collar; bag, wallet; shoe",包; 外套; 服装细节; 鞋; 鞋袜
+0107,fp_0107.jpg,Fashionpedia val,12758,1024,723,6,"dress; neckline; glove; shoe; headband, head covering, hair accessory",服装细节; 连衣裙; 配饰; 鞋
+0108,fp_0108.jpg,Fashionpedia val,16488,682,1024,8,"glasses; sleeve; dress; watch; bag, wallet; shoe",包; 服装细节; 连衣裙; 配饰; 鞋
+0109,fp_0109.jpg,Fashionpedia val,9891,1024,682,9,"top, t-shirt, sweatshirt; neckline; sleeve; pocket; shorts; cardigan; shoe",上衣; 下装; 服装细节; 鞋
+0110,fp_0110.jpg,Fashionpedia val,16454,682,1024,10,"top, t-shirt, sweatshirt; neckline; sleeve; skirt; headband, head covering, hair accessory; coat; pocket",上衣; 下装; 外套; 服装细节; 配饰
+0111,fp_0111.jpg,Fashionpedia val,17091,683,1024,7,"top, t-shirt, sweatshirt; pants; sleeve; shoe; neckline",上衣; 下装; 服装细节; 鞋
+0112,fp_0112.jpg,Fashionpedia val,16117,680,1024,7,dress; shoe; neckline; bead,服装细节; 连衣裙; 鞋
+0113,fp_0113.jpg,Fashionpedia val,7487,682,1024,5,"neckline; top, t-shirt, sweatshirt; shoe; pants",上衣; 下装; 服装细节; 鞋
+0114,fp_0114.jpg,Fashionpedia val,11630,679,1024,8,"shoe; pants; shirt, blouse; sleeve; bag, wallet; glasses",上衣; 下装; 包; 服装细节; 配饰; 鞋
+0115,fp_0115.jpg,Fashionpedia val,14452,682,1024,9,"neckline; skirt; pocket; shoe; top, t-shirt, sweatshirt; sleeve",上衣; 下装; 服装细节; 鞋
+0116,fp_0116.jpg,Fashionpedia val,10239,645,1024,6,dress; neckline; sleeve; shoe,服装细节; 连衣裙; 鞋
+0117,fp_0117.jpg,Fashionpedia val,17610,681,1024,13,"pocket; belt; sleeve; collar; jacket; glove; pants; bag, wallet; shoe",下装; 包; 外套; 服装细节; 配饰; 鞋
+0118,fp_0118.jpg,Fashionpedia val,18369,694,1024,15,"headband, head covering, hair accessory; dress; shoe; neckline; sleeve; pants; fringe",下装; 服装细节; 连衣裙; 配饰; 鞋
+0119,fp_0119.jpg,Fashionpedia val,9636,681,1024,8,"shirt, blouse; pocket; sleeve; skirt; shoe; collar",上衣; 下装; 服装细节; 鞋
+0120,fp_0120.jpg,Fashionpedia val,18179,1024,682,9,"shoe; pants; top, t-shirt, sweatshirt; sleeve; neckline; glasses",上衣; 下装; 服装细节; 配饰; 鞋
+0121,fp_0121.jpg,Fashionpedia val,12423,683,1024,11,sweater; sleeve; pants; sock; shoe; applique; neckline; pocket,上衣; 下装; 服装细节; 鞋; 鞋袜
+0122,fp_0122.jpg,Fashionpedia val,18022,575,1024,9,"shoe; pocket; watch; shorts; zipper; top, t-shirt, sweatshirt; neckline",上衣; 下装; 服装细节; 配饰; 鞋
+0123,fp_0123.jpg,Fashionpedia val,13581,683,1024,8,"pants; neckline; sleeve; headband, head covering, hair accessory; top, t-shirt, sweatshirt; sock; shoe",上衣; 下装; 服装细节; 配饰; 鞋; 鞋袜
+0124,fp_0124.jpg,Fashionpedia val,8671,683,1024,10,"shoe; tights, stockings; skirt; top, t-shirt, sweatshirt; neckline; bag, wallet; sleeve",上衣; 下装; 包; 服装细节; 鞋; 鞋袜
+0125,fp_0125.jpg,Fashionpedia val,20283,1024,768,6,"headband, head covering, hair accessory; dress; ruffle; neckline; shoe",服装细节; 连衣裙; 配饰; 鞋
+0126,fp_0126.jpg,Fashionpedia val,18606,680,1024,10,"top, t-shirt, sweatshirt; neckline; vest; fringe; shorts; pocket; shoe",上衣; 下装; 服装细节; 鞋
+0127,fp_0127.jpg,Fashionpedia val,12286,682,1024,7,jacket; sleeve; skirt; shoe; collar,下装; 外套; 服装细节; 鞋
+0128,fp_0128.jpg,Fashionpedia val,8554,1024,680,10,"headband, head covering, hair accessory; sleeve; shirt, blouse; shoe; glove; pants; collar",上衣; 下装; 服装细节; 配饰; 鞋
+0129,fp_0129.jpg,Fashionpedia val,12889,682,1024,8,"sleeve; coat; hat; tights, stockings; shoe",外套; 服装细节; 配饰; 鞋; 鞋袜
+0130,fp_0130.jpg,Fashionpedia val,16186,621,1024,13,"shirt, blouse; collar; sleeve; pants; belt; pocket; rivet; shoe; buckle",上衣; 下装; 服装细节; 配饰; 鞋
+0131,fp_0131.jpg,Fashionpedia val,13968,1024,674,11,"neckline; sleeve; top, t-shirt, sweatshirt; collar; pocket; jacket; zipper",上衣; 外套; 服装细节
+0132,fp_0132.jpg,Fashionpedia val,9753,683,1024,10,"collar; jumpsuit; sleeve; pocket; bag, wallet; shoe; coat",包; 外套; 服装细节; 连体裤; 鞋
+0133,fp_0133.jpg,Fashionpedia val,15486,682,1024,7,"headband, head covering, hair accessory; shoe; sleeve; neckline; dress",服装细节; 连衣裙; 配饰; 鞋
+0134,fp_0134.jpg,Fashionpedia val,19021,1024,1024,8,"glasses; dress; neckline; sleeve; belt; buckle; bag, wallet",包; 服装细节; 连衣裙; 配饰
+0135,fp_0135.jpg,Fashionpedia val,14102,652,1024,10,ruffle; dress; glasses; sock; shoe; neckline; shorts,下装; 服装细节; 连衣裙; 配饰; 鞋; 鞋袜
+0136,fp_0136.jpg,Fashionpedia val,20002,682,1024,15,"hat; coat; lapel; top, t-shirt, sweatshirt; neckline; pocket; sleeve; skirt; bag, wallet; tights, stockings; shoe",上衣; 下装; 包; 外套; 服装细节; 配饰; 鞋; 鞋袜
+0137,fp_0137.jpg,Fashionpedia val,9274,1024,680,13,"bead; sleeve; hat; dress; tights, stockings; shoe",服装细节; 连衣裙; 配饰; 鞋; 鞋袜
+0138,fp_0138.jpg,Fashionpedia val,20455,527,1024,5,dress; neckline; watch; shoe,服装细节; 连衣裙; 配饰; 鞋
+0139,fp_0139.jpg,Fashionpedia val,10976,1024,682,10,"top, t-shirt, sweatshirt; pants; pocket; rivet; sleeve; neckline; shoe",上衣; 下装; 服装细节; 鞋
+0140,fp_0140.jpg,Fashionpedia val,19057,683,1024,4,neckline; dress; shoe,服装细节; 连衣裙; 鞋
+0141,fp_0141.jpg,Fashionpedia val,12330,632,1024,8,dress; neckline; sleeve; sock; shoe,服装细节; 连衣裙; 鞋; 鞋袜
+0142,fp_0142.jpg,Fashionpedia val,12525,682,1024,4,neckline; dress; shoe,服装细节; 连衣裙; 鞋
+0143,fp_0143.jpg,Fashionpedia val,20009,682,1024,4,neckline; dress; shoe,服装细节; 连衣裙; 鞋
+0144,fp_0144.jpg,Fashionpedia val,11041,681,1024,7,shoe; dress; sleeve; belt; neckline,服装细节; 连衣裙; 配饰; 鞋
+0145,fp_0145.jpg,Fashionpedia val,9221,680,1024,9,"dress; neckline; top, t-shirt, sweatshirt; sleeve; sock; shoe",上衣; 服装细节; 连衣裙; 鞋; 鞋袜
+0146,fp_0146.jpg,Fashionpedia val,19097,682,1024,19,"glasses; jacket; epaulette; sleeve; skirt; buckle; belt; pocket; collar; top, t-shirt, sweatshirt; neckline; bag, wallet; tights, stockings; shoe",上衣; 下装; 包; 外套; 服装细节; 配饰; 鞋; 鞋袜
+0147,fp_0147.jpg,Fashionpedia val,9895,678,1024,12,"shirt, blouse; shorts; sleeve; collar; pocket; rivet; watch; bag, wallet; shoe",上衣; 下装; 包; 服装细节; 配饰; 鞋
+0148,fp_0148.jpg,Fashionpedia val,15619,1024,681,5,"shirt, blouse; scarf; skirt; bag, wallet; neckline",上衣; 下装; 包; 服装细节; 配饰
+0149,fp_0149.jpg,Fashionpedia val,13260,682,1024,8,watch; dress; belt; shoe; buckle; sleeve,服装细节; 连衣裙; 配饰; 鞋
+0150,fp_0150.jpg,Fashionpedia val,13428,682,1024,12,"shorts; pocket; lapel; sleeve; neckline; jacket; top, t-shirt, sweatshirt; hat; leg warmer",上衣; 下装; 外套; 服装细节; 配饰; 鞋袜
+0151,fp_0151.jpg,Fashionpedia val,13470,633,1024,7,"top, t-shirt, sweatshirt; neckline; skirt; buckle; belt; shoe",上衣; 下装; 服装细节; 配饰; 鞋
+0152,fp_0152.jpg,Fashionpedia val,15840,683,1024,7,"pants; collar; shirt, blouse; sleeve; shoe",上衣; 下装; 服装细节; 鞋
+0153,fp_0153.jpg,Fashionpedia val,20511,683,1024,12,neckline; coat; dress; lapel; sleeve; belt; pocket; shoe; pants,下装; 外套; 服装细节; 连衣裙; 配饰; 鞋
+0154,fp_0154.jpg,Fashionpedia val,10912,683,1024,13,"shirt, blouse; sleeve; collar; pants; shoe; watch; jacket; pocket; lapel",上衣; 下装; 外套; 服装细节; 配饰; 鞋
+0155,fp_0155.jpg,Fashionpedia val,17686,576,1024,9,"top, t-shirt, sweatshirt; pants; sleeve; neckline; pocket",上衣; 下装; 服装细节
+0156,fp_0156.jpg,Fashionpedia val,8457,683,1024,8,"dress; headband, head covering, hair accessory; sleeve; neckline; shoe; bead",服装细节; 连衣裙; 配饰; 鞋
+0157,fp_0157.jpg,Fashionpedia val,16508,682,1024,10,"top, t-shirt, sweatshirt; neckline; collar; sleeve; shirt, blouse",上衣; 服装细节
+0158,fp_0158.jpg,Fashionpedia val,13505,632,1024,9,"top, t-shirt, sweatshirt; neckline; sleeve; ribbon; ruffle; skirt; shoe",上衣; 下装; 服装细节; 鞋
+0159,fp_0159.jpg,Fashionpedia val,19701,1024,682,14,"sleeve; collar; shirt, blouse; pocket; top, t-shirt, sweatshirt; neckline; glasses; watch; pants; shoe",上衣; 下装; 服装细节; 配饰; 鞋
+0160,fp_0160.jpg,Fashionpedia val,9104,682,1024,8,"coat; sleeve; belt; bag, wallet; shoe; watch",包; 外套; 服装细节; 配饰; 鞋
+0161,fp_0161.jpg,Fashionpedia val,9141,682,1024,10,"shoe; shorts; top, t-shirt, sweatshirt; sleeve; neckline; watch; pocket",上衣; 下装; 服装细节; 配饰; 鞋
+0162,fp_0162.jpg,Fashionpedia val,19927,683,1024,12,"coat; sleeve; collar; scarf; glasses; bag, wallet; pocket; pants; shoe",下装; 包; 外套; 服装细节; 配饰; 鞋
+0163,fp_0163.jpg,Fashionpedia val,12273,682,1024,6,"neckline; top, t-shirt, sweatshirt; pants; pocket; shoe",上衣; 下装; 服装细节; 鞋
+0164,fp_0164.jpg,Fashionpedia val,17402,683,1024,10,"shoe; tights, stockings; dress; neckline; coat; sleeve; lapel",外套; 服装细节; 连衣裙; 鞋; 鞋袜
+0165,fp_0165.jpg,Fashionpedia val,16672,682,1024,11,"shoe; sock; shorts; top, t-shirt, sweatshirt; neckline; pocket; sleeve",上衣; 下装; 服装细节; 鞋; 鞋袜
+0166,fp_0166.jpg,Fashionpedia val,18538,682,1024,4,dress; shoe; neckline,服装细节; 连衣裙; 鞋
+0167,fp_0167.jpg,Fashionpedia val,17906,683,1024,4,dress; neckline; shoe,服装细节; 连衣裙; 鞋
+0168,fp_0168.jpg,Fashionpedia val,11880,685,1024,10,"sleeve; tights, stockings; headband, head covering, hair accessory; top, t-shirt, sweatshirt; dress; neckline; scarf",上衣; 服装细节; 连衣裙; 配饰; 鞋袜
+0169,fp_0169.jpg,Fashionpedia val,17997,682,1024,7,"top, t-shirt, sweatshirt; sleeve; neckline; pants; shoe",上衣; 下装; 服装细节; 鞋
+0170,fp_0170.jpg,Fashionpedia val,12605,678,1024,7,"shoe; skirt; neckline; sleeve; top, t-shirt, sweatshirt",上衣; 下装; 服装细节; 鞋
+0171,fp_0171.jpg,Fashionpedia val,17131,682,1024,12,"glasses; scarf; vest; sleeve; neckline; dress; bag, wallet; tights, stockings; shoe",上衣; 包; 服装细节; 连衣裙; 配饰; 鞋; 鞋袜
+0172,fp_0172.jpg,Fashionpedia val,18531,683,1024,9,"dress; neckline; sleeve; bag, wallet; leg warmer; shoe",包; 服装细节; 连衣裙; 鞋; 鞋袜
+0173,fp_0173.jpg,Fashionpedia val,12432,682,1024,8,dress; belt; buckle; sleeve; neckline; shoe,服装细节; 连衣裙; 配饰; 鞋
+0174,fp_0174.jpg,Fashionpedia val,16275,682,1024,6,"neckline; sleeve; dress; shoe; headband, head covering, hair accessory",服装细节; 连衣裙; 配饰; 鞋
+0175,fp_0175.jpg,Fashionpedia val,16105,683,1024,5,"top, t-shirt, sweatshirt; skirt; shoe; neckline",上衣; 下装; 服装细节; 鞋
+0176,fp_0176.jpg,Fashionpedia val,9411,609,1024,9,shoe; jumpsuit; fringe; neckline; sleeve,服装细节; 连体裤; 鞋
+0177,fp_0177.jpg,Fashionpedia val,19223,683,1024,7,"coat; sleeve; headband, head covering, hair accessory; shoe; lapel",外套; 服装细节; 配饰; 鞋
+0178,fp_0178.jpg,Fashionpedia val,19656,682,1024,7,"sleeve; jacket; lapel; pocket; neckline; top, t-shirt, sweatshirt",上衣; 外套; 服装细节
+0179,fp_0179.jpg,Fashionpedia val,13049,1024,1024,7,"sleeve; neckline; skirt; top, t-shirt, sweatshirt; shoe",上衣; 下装; 服装细节; 鞋
+0180,fp_0180.jpg,Fashionpedia val,17204,682,1024,10,"top, t-shirt, sweatshirt; jacket; neckline; sleeve; pants; shoe; ruffle",上衣; 下装; 外套; 服装细节; 鞋
+0181,fp_0181.jpg,Fashionpedia val,16439,682,1024,7,neckline; sleeve; shoe; dress; lapel,服装细节; 连衣裙; 鞋
+0182,fp_0182.jpg,Fashionpedia val,9810,681,1024,5,"top, t-shirt, sweatshirt; pants; shoe; neckline",上衣; 下装; 服装细节; 鞋
+0183,fp_0183.jpg,Fashionpedia val,14794,682,1024,3,"top, t-shirt, sweatshirt; skirt; neckline",上衣; 下装; 服装细节
+0184,fp_0184.jpg,Fashionpedia val,19658,1024,683,5,"top, t-shirt, sweatshirt; skirt; shoe; neckline",上衣; 下装; 服装细节; 鞋
+0185,fp_0185.jpg,Fashionpedia val,11419,683,1024,7,"shoe; pants; top, t-shirt, sweatshirt; sleeve; neckline",上衣; 下装; 服装细节; 鞋
+0186,fp_0186.jpg,Fashionpedia val,8337,1024,683,16,"hat; neckline; sleeve; top, t-shirt, sweatshirt; rivet; pocket; shorts; shoe",上衣; 下装; 服装细节; 配饰; 鞋
+0187,fp_0187.jpg,Fashionpedia val,12903,682,1024,11,"glasses; dress; coat; shoe; sleeve; neckline; watch; bag, wallet; lapel",包; 外套; 服装细节; 连衣裙; 配饰; 鞋
+0188,fp_0188.jpg,Fashionpedia val,15424,682,1024,9,pocket; collar; sleeve; coat; belt; shoe; neckline; dress,外套; 服装细节; 连衣裙; 配饰; 鞋
+0189,fp_0189.jpg,Fashionpedia val,17594,683,1024,20,"neckline; sleeve; zipper; top, t-shirt, sweatshirt; collar; jacket; pants; shoe",上衣; 下装; 外套; 服装细节; 鞋
+0190,fp_0190.jpg,Fashionpedia val,13257,682,1024,10,"pocket; shoe; top, t-shirt, sweatshirt; pants; collar; sleeve; neckline; coat",上衣; 下装; 外套; 服装细节; 鞋
+0191,fp_0191.jpg,Fashionpedia val,16497,682,1024,5,"neckline; top, t-shirt, sweatshirt; pants; shoe",上衣; 下装; 服装细节; 鞋
+0192,fp_0192.jpg,Fashionpedia val,23337,682,1024,7,shoe; pants; sleeve; neckline; jacket,下装; 外套; 服装细节; 鞋
+0193,fp_0193.jpg,Fashionpedia val,12674,680,1024,4,dress; watch; shoe,连衣裙; 配饰; 鞋
+0194,fp_0194.jpg,Fashionpedia val,11336,1024,1024,4,"neckline; dress; shoe; headband, head covering, hair accessory",服装细节; 连衣裙; 配饰; 鞋
+0195,fp_0195.jpg,Fashionpedia val,12726,576,1024,8,"shoe; tights, stockings; dress; neckline; sleeve",服装细节; 连衣裙; 鞋; 鞋袜
+0196,fp_0196.jpg,Fashionpedia val,10215,683,1024,7,dress; fringe; sleeve; neckline; shoe,服装细节; 连衣裙; 鞋
+0197,fp_0197.jpg,Fashionpedia val,12360,680,1024,6,dress; sleeve; neckline; shoe,服装细节; 连衣裙; 鞋
+0198,fp_0198.jpg,Fashionpedia val,17600,682,1024,7,"shoe; dress; neckline; sleeve; bag, wallet",包; 服装细节; 连衣裙; 鞋
+0199,fp_0199.jpg,Fashionpedia val,19853,632,1024,4,dress; neckline; shoe,服装细节; 连衣裙; 鞋
+0200,fp_0200.jpg,Fashionpedia val,17776,1024,683,10,"watch; glasses; sleeve; pocket; collar; shirt, blouse; shorts; belt; bag, wallet",上衣; 下装; 包; 服装细节; 配饰
+0201,fp_0201.jpg,Fashionpedia val,18319,683,1024,12,"neckline; sleeve; top, t-shirt, sweatshirt; pocket; rivet; shorts; shoe",上衣; 下装; 服装细节; 鞋
+0202,fp_0202.jpg,Fashionpedia val,12054,819,1024,5,"top, t-shirt, sweatshirt; neckline; pants; pocket",上衣; 下装; 服装细节
+0203,fp_0203.jpg,Fashionpedia val,19295,642,1024,10,"top, t-shirt, sweatshirt; neckline; sleeve; shorts; pocket; bag, wallet; shoe",上衣; 下装; 包; 服装细节; 鞋
+0204,fp_0204.jpg,Fashionpedia val,17255,682,1024,9,"pants; pocket; rivet; top, t-shirt, sweatshirt; sleeve; neckline; headband, head covering, hair accessory",上衣; 下装; 服装细节; 配饰
+0205,fp_0205.jpg,Fashionpedia val,18075,508,1024,5,shoe; dress; neckline; sleeve,服装细节; 连衣裙; 鞋
+0206,fp_0206.jpg,Fashionpedia val,15515,1024,1024,14,"collar; pants; shoe; shirt, blouse; jacket; sleeve; lapel; watch; glasses",上衣; 下装; 外套; 服装细节; 配饰; 鞋
+0207,fp_0207.jpg,Fashionpedia val,11140,681,1024,11,"neckline; top, t-shirt, sweatshirt; sleeve; glove; skirt; tights, stockings; shoe",上衣; 下装; 服装细节; 配饰; 鞋; 鞋袜
+0208,fp_0208.jpg,Fashionpedia val,15860,682,1024,4,shoe; dress; neckline,服装细节; 连衣裙; 鞋
+0209,fp_0209.jpg,Fashionpedia val,15145,700,1024,6,neckline; sleeve; dress; shoe,服装细节; 连衣裙; 鞋
+0210,fp_0210.jpg,Fashionpedia val,11184,697,1024,6,shoe; dress; sleeve; collar,服装细节; 连衣裙; 鞋
+0211,fp_0211.jpg,Fashionpedia val,9530,1024,680,8,"top, t-shirt, sweatshirt; sleeve; neckline; jumpsuit; shoe",上衣; 服装细节; 连体裤; 鞋
+0212,fp_0212.jpg,Fashionpedia val,10808,682,1024,11,"shoe; pants; jacket; sleeve; lapel; neckline; top, t-shirt, sweatshirt; glasses; bag, wallet",上衣; 下装; 包; 外套; 服装细节; 配饰; 鞋
+0213,fp_0213.jpg,Fashionpedia val,11917,680,1024,4,neckline; dress; shoe,服装细节; 连衣裙; 鞋
+0214,fp_0214.jpg,Fashionpedia val,11393,682,1024,8,"shoe; pants; bag, wallet; neckline; top, t-shirt, sweatshirt; cardigan; sleeve",上衣; 下装; 包; 服装细节; 鞋
+0215,fp_0215.jpg,Fashionpedia val,10061,682,1024,7,"shoe; pants; dress; neckline; headband, head covering, hair accessory; belt",下装; 服装细节; 连衣裙; 配饰; 鞋
+0216,fp_0216.jpg,Fashionpedia val,11985,682,1024,6,"headband, head covering, hair accessory; neckline; top, t-shirt, sweatshirt; pants; shoe",上衣; 下装; 服装细节; 配饰; 鞋
+0217,fp_0217.jpg,Fashionpedia val,17971,1024,682,12,"sleeve; skirt; bag, wallet; shirt, blouse; tights, stockings; shoe; jacket",上衣; 下装; 包; 外套; 服装细节; 鞋; 鞋袜
+0218,fp_0218.jpg,Fashionpedia val,10708,682,1024,6,sleeve; neckline; dress; shoe,服装细节; 连衣裙; 鞋
+0219,fp_0219.jpg,Fashionpedia val,10716,682,1024,13,"shoe; hat; sleeve; pants; top, t-shirt, sweatshirt; jacket; zipper; neckline; pocket",上衣; 下装; 外套; 服装细节; 配饰; 鞋
+0220,fp_0220.jpg,Fashionpedia val,15851,682,1024,7,shoe; watch; belt; buckle; neckline; dress,服装细节; 连衣裙; 配饰; 鞋
+0221,fp_0221.jpg,Fashionpedia val,15813,683,1024,7,"top, t-shirt, sweatshirt; sleeve; neckline; pants; shoe",上衣; 下装; 服装细节; 鞋
+0222,fp_0222.jpg,Fashionpedia val,10904,1024,933,11,"pants; sleeve; glasses; bag, wallet; neckline; shoe; top, t-shirt, sweatshirt; lapel; jacket",上衣; 下装; 包; 外套; 服装细节; 配饰; 鞋
+0223,fp_0223.jpg,Fashionpedia val,8712,682,1024,9,"neckline; skirt; sleeve; top, t-shirt, sweatshirt; shoe; zipper",上衣; 下装; 服装细节; 鞋
+0224,fp_0224.jpg,Fashionpedia val,10265,684,1024,8,"neckline; jacket; top, t-shirt, sweatshirt; sleeve; pants; shoe",上衣; 下装; 外套; 服装细节; 鞋
+0225,fp_0225.jpg,Fashionpedia val,16027,682,1024,3,"shorts; neckline; top, t-shirt, sweatshirt",上衣; 下装; 服装细节
+0226,fp_0226.jpg,Fashionpedia val,9540,683,1024,8,"top, t-shirt, sweatshirt; pants; neckline; zipper; hat; pocket; shoe",上衣; 下装; 服装细节; 配饰; 鞋
+0227,fp_0227.jpg,Fashionpedia val,9721,683,1024,10,"shirt, blouse; sleeve; ruffle; pants; pocket; shoe",上衣; 下装; 服装细节; 鞋
+0228,fp_0228.jpg,Fashionpedia val,15920,683,1024,11,"jacket; sleeve; zipper; lapel; buckle; skirt; shoe; headband, head covering, hair accessory",下装; 外套; 服装细节; 配饰; 鞋
+0229,fp_0229.jpg,Fashionpedia val,20202,680,1024,5,dress; neckline; sleeve; shoe,服装细节; 连衣裙; 鞋
+0230,fp_0230.jpg,Fashionpedia val,10071,1024,682,8,"top, t-shirt, sweatshirt; neckline; jacket; sleeve; zipper",上衣; 外套; 服装细节
+0231,fp_0231.jpg,Fashionpedia val,15291,636,1024,6,"top, t-shirt, sweatshirt; pants; neckline; shoe; bag, wallet",上衣; 下装; 包; 服装细节; 鞋
+0232,fp_0232.jpg,Fashionpedia val,15998,1024,682,5,shoe; dress; sleeve,服装细节; 连衣裙; 鞋
+0233,fp_0233.jpg,Fashionpedia val,19618,683,1024,15,"coat; sleeve; pocket; collar; pants; shirt, blouse; neckline; applique; zipper; scarf; shoe; headband, head covering, hair accessory",上衣; 下装; 外套; 服装细节; 配饰; 鞋
+0234,fp_0234.jpg,Fashionpedia val,12215,682,1024,8,"bag, wallet; tassel; scarf; sleeve; dress; neckline",包; 服装细节; 连衣裙; 配饰
+0235,fp_0235.jpg,Fashionpedia val,17529,682,1024,10,"pocket; rivet; top, t-shirt, sweatshirt; sleeve; neckline; belt; pants",上衣; 下装; 服装细节; 配饰
+0236,fp_0236.jpg,Fashionpedia val,11298,682,1024,8,"hat; skirt; collar; shirt, blouse; sleeve; jacket; shoe",上衣; 下装; 外套; 服装细节; 配饰; 鞋
+0237,fp_0237.jpg,Fashionpedia val,15214,1024,682,10,"top, t-shirt, sweatshirt; neckline; sleeve; glove; bag, wallet; jacket; lapel; glasses; zipper",上衣; 包; 外套; 服装细节; 配饰
+0238,fp_0238.jpg,Fashionpedia val,9664,687,1024,5,"top, t-shirt, sweatshirt; pants; shoe; neckline",上衣; 下装; 服装细节; 鞋
+0239,fp_0239.jpg,Fashionpedia val,19215,632,1024,6,"shoe; shirt, blouse; collar; sleeve; coat",上衣; 外套; 服装细节; 鞋
+0240,fp_0240.jpg,Fashionpedia val,18518,684,1024,6,dress; sleeve; shoe; neckline,服装细节; 连衣裙; 鞋
+0241,fp_0241.jpg,Fashionpedia val,16528,683,1024,10,"shoe; headband, head covering, hair accessory; dress; sleeve; neckline; ruffle; zipper",服装细节; 连衣裙; 配饰; 鞋
+0242,fp_0242.jpg,Fashionpedia val,17655,680,1024,14,"glasses; shirt, blouse; scarf; sleeve; collar; pocket; jacket; shorts; tights, stockings; shoe",上衣; 下装; 外套; 服装细节; 配饰; 鞋; 鞋袜
+0243,fp_0243.jpg,Fashionpedia val,11323,683,1024,6,"top, t-shirt, sweatshirt; collar; skirt; shoe; ruffle",上衣; 下装; 服装细节; 鞋
+0244,fp_0244.jpg,Fashionpedia val,17413,1024,682,8,"neckline; sleeve; pocket; top, t-shirt, sweatshirt; shirt, blouse; collar; glasses",上衣; 服装细节; 配饰
+0245,fp_0245.jpg,Fashionpedia val,11765,682,1024,6,dress; neckline; sleeve; shoe,服装细节; 连衣裙; 鞋
+0246,fp_0246.jpg,Fashionpedia val,12942,1024,683,7,"neckline; dress; watch; headband, head covering, hair accessory; ruffle; shoe",服装细节; 连衣裙; 配饰; 鞋
+0247,fp_0247.jpg,Fashionpedia val,15874,683,1024,5,"headband, head covering, hair accessory; neckline; shoe; dress",服装细节; 连衣裙; 配饰; 鞋
+0248,fp_0248.jpg,Fashionpedia val,13215,1024,683,4,dress; shoe; neckline,服装细节; 连衣裙; 鞋
+0249,fp_0249.jpg,Fashionpedia val,19418,633,1024,5,dress; neckline; sleeve; shoe,服装细节; 连衣裙; 鞋
+0250,fp_0250.jpg,Fashionpedia val,16101,682,1024,8,dress; sleeve; jacket; pocket; lapel; collar,外套; 服装细节; 连衣裙
+0251,fp_0251.jpg,Fashionpedia val,18500,683,1024,10,"hat; coat; hood; sleeve; bag, wallet; tights, stockings; shoe; belt",包; 外套; 服装细节; 配饰; 鞋; 鞋袜
+0252,fp_0252.jpg,Fashionpedia val,19829,594,1024,11,"shoe; sock; shirt, blouse; pants; jacket; collar; lapel; sleeve; pocket",上衣; 下装; 外套; 服装细节; 鞋; 鞋袜
+0253,fp_0253.jpg,Fashionpedia val,10395,682,1024,7,"pants; shirt, blouse; headband, head covering, hair accessory; collar; sleeve; pocket",上衣; 下装; 服装细节; 配饰
+0254,fp_0254.jpg,Fashionpedia val,9553,680,1024,6,"glasses; shoe; dress; bag, wallet; neckline",包; 服装细节; 连衣裙; 配饰; 鞋
+0255,fp_0255.jpg,Fashionpedia val,15769,680,1024,5,sleeve; sweater; glasses; pants; pocket,上衣; 下装; 服装细节; 配饰
+0256,fp_0256.jpg,Fashionpedia val,16668,680,1024,10,"hat; watch; top, t-shirt, sweatshirt; neckline; sleeve; shorts; pocket; rivet; belt",上衣; 下装; 服装细节; 配饰
+0257,fp_0257.jpg,Fashionpedia val,17775,1024,682,10,"top, t-shirt, sweatshirt; ruffle; neckline; skirt; shoe",上衣; 下装; 服装细节; 鞋
+0258,fp_0258.jpg,Fashionpedia val,11227,682,1024,9,"dress; bag, wallet; shoe; sleeve; ruffle; neckline",包; 服装细节; 连衣裙; 鞋
+0259,fp_0259.jpg,Fashionpedia val,9908,682,1024,5,shoe; dress; neckline; coat,外套; 服装细节; 连衣裙; 鞋
+0260,fp_0260.jpg,Fashionpedia val,18610,490,1024,6,shoe; dress; belt; buckle; neckline,服装细节; 连衣裙; 配饰; 鞋
+0261,fp_0261.jpg,Fashionpedia val,15112,1024,683,5,dress; shoe; neckline; ruffle,服装细节; 连衣裙; 鞋
+0262,fp_0262.jpg,Fashionpedia val,10943,682,1024,6,shoe; dress; neckline; sleeve,服装细节; 连衣裙; 鞋
+0263,fp_0263.jpg,Fashionpedia val,18159,682,1024,12,"shoe; pants; top, t-shirt, sweatshirt; neckline; coat; sleeve; lapel; belt; headband, head covering, hair accessory",上衣; 下装; 外套; 服装细节; 配饰; 鞋
+0264,fp_0264.jpg,Fashionpedia val,13203,532,1024,8,neckline; sleeve; bead; shoe; dress,服装细节; 连衣裙; 鞋
+0265,fp_0265.jpg,Fashionpedia val,9266,683,1024,19,"tie; collar; shirt, blouse; jacket; vest; lapel; pants; sock; shoe; sleeve; pocket",上衣; 下装; 外套; 服装细节; 配饰; 鞋; 鞋袜
+0266,fp_0266.jpg,Fashionpedia val,19480,683,1024,5,"pants; top, t-shirt, sweatshirt; neckline; shoe",上衣; 下装; 服装细节; 鞋
+0267,fp_0267.jpg,Fashionpedia val,10937,632,1024,7,"neckline; glove; ruffle; dress; shoe; headband, head covering, hair accessory",服装细节; 连衣裙; 配饰; 鞋
+0268,fp_0268.jpg,Fashionpedia val,18758,1024,683,6,"top, t-shirt, sweatshirt; neckline; sleeve; pants; glasses",上衣; 下装; 服装细节; 配饰
+0269,fp_0269.jpg,Fashionpedia val,13598,1024,762,7,dress; sleeve; collar; shoe; pants,下装; 服装细节; 连衣裙; 鞋
+0270,fp_0270.jpg,Fashionpedia val,19771,625,1024,4,"top, t-shirt, sweatshirt; neckline; skirt; belt",上衣; 下装; 服装细节; 配饰
+0271,fp_0271.jpg,Fashionpedia val,19554,680,1024,13,"hat; top, t-shirt, sweatshirt; neckline; sleeve; bag, wallet; pants; shoe",上衣; 下装; 包; 服装细节; 配饰; 鞋
+0272,fp_0272.jpg,Fashionpedia val,12486,682,1024,4,"pocket; pants; top, t-shirt, sweatshirt; neckline",上衣; 下装; 服装细节
+0273,fp_0273.jpg,Fashionpedia val,11803,682,1024,5,"sleeve; neckline; top, t-shirt, sweatshirt; skirt",上衣; 下装; 服装细节
+0274,fp_0274.jpg,Fashionpedia val,12855,1024,681,7,"top, t-shirt, sweatshirt; sleeve; pants; pocket; shoe",上衣; 下装; 服装细节; 鞋
+0275,fp_0275.jpg,Fashionpedia val,12381,682,1024,3,"neckline; pants; top, t-shirt, sweatshirt",上衣; 下装; 服装细节
+0276,fp_0276.jpg,Fashionpedia val,12974,683,1024,7,"top, t-shirt, sweatshirt; neckline; pants; pocket; rivet",上衣; 下装; 服装细节
+0277,fp_0277.jpg,Fashionpedia val,16728,605,1024,5,shoe; sock; dress; neckline,服装细节; 连衣裙; 鞋; 鞋袜
+0278,fp_0278.jpg,Fashionpedia val,13317,680,1024,5,"top, t-shirt, sweatshirt; neckline; sleeve; skirt",上衣; 下装; 服装细节
+0279,fp_0279.jpg,Fashionpedia val,13477,678,1024,10,"top, t-shirt, sweatshirt; sleeve; shorts; pocket; sock; shoe",上衣; 下装; 服装细节; 鞋; 鞋袜
+0280,fp_0280.jpg,Fashionpedia val,9142,680,1024,4,shoe; dress; neckline,服装细节; 连衣裙; 鞋
+0281,fp_0281.jpg,Fashionpedia val,16806,682,1024,6,dress; sleeve; neckline; shoe,服装细节; 连衣裙; 鞋
+0282,fp_0282.jpg,Fashionpedia val,17443,682,1024,7,"collar; sleeve; shirt, blouse; pants; shoe",上衣; 下装; 服装细节; 鞋
+0283,fp_0283.jpg,Fashionpedia val,15461,682,1024,6,"pants; shoe; top, t-shirt, sweatshirt; neckline; pocket",上衣; 下装; 服装细节; 鞋
+0284,fp_0284.jpg,Fashionpedia val,12227,1024,819,3,dress; sleeve; shoe,服装细节; 连衣裙; 鞋
+0285,fp_0285.jpg,Fashionpedia val,12007,682,1024,11,"pants; pocket; sleeve; belt; top, t-shirt, sweatshirt; rivet; neckline",上衣; 下装; 服装细节; 配饰
+0286,fp_0286.jpg,Fashionpedia val,15231,683,1024,6,shoe; dress; sleeve; neckline,服装细节; 连衣裙; 鞋
+0287,fp_0287.jpg,Fashionpedia val,16249,682,1024,11,"neckline; top, t-shirt, sweatshirt; sleeve; coat; skirt; shoe; glasses",上衣; 下装; 外套; 服装细节; 配饰; 鞋
+0288,fp_0288.jpg,Fashionpedia val,16346,769,1024,7,"shoe; skirt; top, t-shirt, sweatshirt; sleeve; neckline",上衣; 下装; 服装细节; 鞋
+0289,fp_0289.jpg,Fashionpedia val,12813,1024,682,6,neckline; sequin; dress; shoe,服装细节; 连衣裙; 鞋
+0290,fp_0290.jpg,Fashionpedia val,12478,682,1024,9,"shoe; sock; skirt; sleeve; top, t-shirt, sweatshirt; neckline",上衣; 下装; 服装细节; 鞋; 鞋袜
+0291,fp_0291.jpg,Fashionpedia val,19036,682,1024,5,"jacket; pants; neckline; top, t-shirt, sweatshirt; bag, wallet",上衣; 下装; 包; 外套; 服装细节
+0292,fp_0292.jpg,Fashionpedia val,8081,1024,683,14,"pants; pocket; top, t-shirt, sweatshirt; neckline; bag, wallet; jacket; zipper; sleeve; lapel; rivet",上衣; 下装; 包; 外套; 服装细节
+0293,fp_0293.jpg,Fashionpedia val,10604,683,1024,11,"jacket; lapel; sleeve; dress; neckline; buckle; headband, head covering, hair accessory; shoe; belt",外套; 服装细节; 连衣裙; 配饰; 鞋
+0294,fp_0294.jpg,Fashionpedia val,11306,683,1024,3,neckline; dress; shoe,服装细节; 连衣裙; 鞋
+0295,fp_0295.jpg,Fashionpedia val,11254,1024,675,6,"neckline; top, t-shirt, sweatshirt; dress; sleeve; collar",上衣; 服装细节; 连衣裙
+0296,fp_0296.jpg,Fashionpedia val,10927,1024,682,4,neckline; dress; shoe,服装细节; 连衣裙; 鞋
+0297,fp_0297.jpg,Fashionpedia val,10596,683,1024,4,dress; neckline; shoe,服装细节; 连衣裙; 鞋
+0298,fp_0298.jpg,Fashionpedia val,9390,1024,683,6,"pants; pocket; bag, wallet; top, t-shirt, sweatshirt; neckline",上衣; 下装; 包; 服装细节
+0299,fp_0299.jpg,Fashionpedia val,16004,629,1024,7,"shorts; top, t-shirt, sweatshirt; sleeve; shoe; neckline",上衣; 下装; 服装细节; 鞋
+0300,fp_0300.jpg,Fashionpedia val,11775,680,1024,11,"headband, head covering, hair accessory; top, t-shirt, sweatshirt; jacket; lapel; sleeve; scarf; shoe; pants; neckline",上衣; 下装; 外套; 服装细节; 配饰; 鞋

@@ -5,7 +5,7 @@
 
 输入一张时尚图片，输出同时包含：
   1) 目标检测边界框（Faster R-CNN + ResNet-50-FPN，COCO 预训练权重）
-  2) 服装区域分割掩码（DeepLabV3 + ResNet-50，VOC 预训练权重 + 肤色/发色过滤后处理）
+  2) 服装区域分割掩码（DeepLabV3 + ResNet-50，VOC 预训练权重 + 头肩裁切/纹理感知肤色过滤后处理）
 
 用法：
     python detect_and_parse.py --input examples --output results
@@ -133,37 +133,102 @@ def segment_image(model, image_bgr, device):
 
 def build_clothing_mask(pred_mask, person_class_id=15):
     """
-    服装解析后处理：从 person 语义区域中剔除肤色与发色像素，得到更接近“衣着”的掩码。
+    从 VOC 语义分割结果中取出 person 区域，作为后续服装掩码细化的输入。
 
-    说明：VOC 预训练模型只有 person 一个与人体相关的类，无法直接区分上衣/裤子/鞋。
-    因此这里用 HSV 肤色区间 + 深色发丝区间做启发式过滤，作为轻量级“服装解析”近似。
+    说明：VOC 预训练模型只有 person 一个与人体相关的类，无法直接区分上衣/裤子/鞋，
+    真正的衣着提取在 refine_with_skin_filter() 中完成。
     """
     person = (pred_mask == person_class_id).astype(np.uint8)
     return person
 
 
-def refine_with_skin_filter(person_mask, image_bgr):
-    """在 person 区域内部过滤肤色/深色头发像素，得到衣着区域掩码。"""
+def _find_head_cut(person_mask):
+    """根据人物掩码的逐行宽度变化估计头肩分界，返回头部裁切线 y 坐标。"""
+    h, w = person_mask.shape
+    ys = np.where(person_mask.any(axis=1))[0]
+    if len(ys) == 0:
+        return 0
+    y1, y2 = int(ys.min()), int(ys.max())
+    ph = y2 - y1 + 1
+    widths = np.zeros(ph, dtype=np.float32)
+    for i, y in enumerate(range(y1, y2 + 1)):
+        xs = np.where(person_mask[y] > 0)[0]
+        if len(xs):
+            widths[i] = xs.max() - xs.min() + 1
+    k = max(3, int(round(ph * 0.015)) | 1)
+    pad = np.pad(widths, k // 2, mode='edge')
+    smooth = np.array([np.median(pad[i:i + k]) for i in range(ph)])
+    lo, hi = int(0.10 * ph), int(0.32 * ph)
+    if hi <= lo + 1:
+        return min(h, y1 + int(0.16 * ph))
+    neck_idx = lo + int(np.argmin(smooth[lo:hi]))   # 颈部通常是头部下方最窄处
+    neck_w = smooth[neck_idx]
+    cut_idx = int(0.16 * ph)
+    for i in range(neck_idx + 1, min(ph, int(0.45 * ph))):
+        if smooth[i] > 1.45 * neck_w:               # 宽度明显变宽即到达肩部
+            cut_idx = max(neck_idx + 1, i - 2)
+            break
+    return min(h, y1 + cut_idx)
+
+
+def refine_with_skin_filter(person_mask, image_bgr,
+                            tex_thr=8.0, halo_f=0.010, min_frac=0.05):
+    """
+    在 person 区域内部去除头部/肤色区域，得到衣着掩码。
+
+    改进点：
+      1) 不再只对“头顶 20%”内的肤色/发色做过滤，而是用头肩宽度轮廓自动定位颈部，
+         整块去掉头部，避免浅色头发、眼镜和五官残留；
+      2) 身体上的肤色候选先做局部纹理判断：皮肤通常平滑，带印花/亮片/纹理的同色系
+         衣服纹理更强，因此皮肤被去掉，而米白西装、银色礼服、波点长裙等能保留；
+      3) 只保留面积足够大的“肤色衣物”连通块，并清理细边，避免手臂、腿被整片保留。
+    """
     if person_mask.sum() == 0:
         return person_mask
 
+    h, w = person_mask.shape
+    ys = np.where(person_mask.any(axis=1))[0]
+    y1 = int(ys.min())
+    head_y2 = _find_head_cut(person_mask)
+    head_remove = np.zeros((h, w), np.uint8)
+    head_remove[y1:head_y2, :] = 1
+
     hsv = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2HSV)
-    h, s, v = cv2.split(hsv)
+    hh, s, v = cv2.split(hsv)
+    skin = (((hh <= 25) | (hh >= 160)) & (s >= 40) & (s <= 180) & (v >= 90))
 
-    # 肤色区间（HSV）：暖色调、中高亮度、中低饱和
-    skin = (((h <= 25) | (h >= 160)) & (s >= 40) & (s <= 180) & (v >= 90)).astype(np.uint8)
-    # 深色发丝：低亮度
-    hair = ((v <= 60) & (s <= 120)).astype(np.uint8)
+    # 局部纹理强度（窗口随图像宽度缩放，保证不同分辨率下尺度一致）
+    gray = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    k = max(3, int(round(w * 0.009)) | 1)
+    mean = cv2.boxFilter(gray, -1, (k, k))
+    sq = cv2.boxFilter(gray * gray, -1, (k, k))
+    std = np.sqrt(np.maximum(sq - mean * mean, 0))
 
-    non_cloth = ((skin | hair) > 0).astype(np.uint8)
-    # 形态学开运算去掉零散噪点
-    kernel = np.ones((3, 3), np.uint8)
-    non_cloth = cv2.morphologyEx(non_cloth, cv2.MORPH_OPEN, kernel, iterations=1)
-    non_cloth = cv2.dilate(non_cloth, kernel, iterations=2)
+    body_skin = (skin & (person_mask > 0) & (head_remove == 0)).astype(np.uint8)
+    textured = (std >= tex_thr).astype(np.uint8)
+    keep = body_skin & textured
+    keep = cv2.morphologyEx(keep, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)) & body_skin
 
-    cloth = ((person_mask > 0) & (non_cloth == 0)).astype(np.uint8)
-    # 去掉面积极小的碎片
-    cloth = cv2.morphologyEx(cloth, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    # 去掉平滑皮肤边缘一圈的细碎残留（腿部/手臂轮廓）
+    r_halo = max(2, int(round(halo_f * w)))
+    kh = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_halo + 1, 2 * r_halo + 1))
+    smooth = (body_skin & (1 - textured)).astype(np.uint8)
+    halo = cv2.dilate(smooth, kh) & body_skin
+    keep = keep & (1 - halo)
+
+    # 只保留面积足够大的同色系衣物（如整条礼服/长裙），碎块直接当作皮肤去掉
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(keep, connectivity=8)
+    clean = np.zeros_like(keep)
+    for i in range(1, n):
+        if stats[i, cv2.CC_STAT_AREA] >= max(120, int(min_frac * person_mask.sum())):
+            clean[labels == i] = 1
+    keep = clean
+
+    body_remove = body_skin & (keep == 0)
+    cloth = ((person_mask > 0) & (head_remove == 0) & (body_remove == 0)).astype(np.uint8)
+    cloth = cv2.morphologyEx(cloth, cv2.MORPH_OPEN,
+                             cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
+    cloth = cv2.morphologyEx(cloth, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
     return cloth
 
 
@@ -216,7 +281,7 @@ def draw_legend(image, detections, anchor='bottom-left'):
     return out
 
 
-def fuse_result(image_bgr, detections, cloth_mask, alpha=0.45):
+def fuse_result(image_bgr, detections, cloth_mask, alpha=0.35):
     """
     融合可视化：检测框 + 服装掩码半透明填充 + 掩码轮廓。
     这是系统最终输出的“检测 + 解析”一张图。
