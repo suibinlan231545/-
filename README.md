@@ -180,7 +180,7 @@ python detect_and_parse.py --input examples/01_street_suit.jpg --output results
 
 ## 文档
 
-- 课程论文：`时尚智能-课程论文.docx`（含 4 幅图 3 张表、11 篇参考文献）
+- 课程论文：`时尚智能-课程论文.docx`（含 4 幅图 3 张表、10 篇参考文献）
 - 答辩 PPT：`时尚智能-答辩PPT.pptx`（13 页，含数据准备、GitHub 仓库截图、可视化界面与队伍分工，每页带讲稿备注）
 - 答辩讲解稿：`时尚智能-答辩PPT讲解稿.docx`（按 13 页顺序整理，约 9 分钟，附 4 个备答问题）
 - 流程图 / 截图：`docs/` 下 `fig_flow.png`（系统流程）、`fig_code.png`（关键代码）、`fig_data.png`（数据准备与打标流程）、`repo_github.png`（GitHub 仓库截图）、`fig_ui.png`（界面截图）、`fig_six_row.png`（六图横排对比）
