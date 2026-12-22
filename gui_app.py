@@ -46,12 +46,12 @@ C_GRAY = '#5F666D'
 C_OK = '#1E8E3E'
 C_WARN = '#B03A3A'
 
-FONT_TITLE = ('Microsoft YaHei', 19, 'bold')
-FONT_SUB = ('Microsoft YaHei', 10)
-FONT_BTN = ('Microsoft YaHei', 11, 'bold')
-FONT_NORMAL = ('Microsoft YaHei', 10)
-FONT_PANEL = ('Microsoft YaHei', 11, 'bold')
-FONT_STATUS = ('Microsoft YaHei', 10)
+FONT_TITLE = ('Microsoft YaHei', 20, 'bold')
+FONT_SUB = ('Microsoft YaHei', 11)
+FONT_BTN = ('Microsoft YaHei', 12, 'bold')
+FONT_NORMAL = ('Microsoft YaHei', 11)
+FONT_PANEL = ('Microsoft YaHei', 12, 'bold')
+FONT_STATUS = ('Microsoft YaHei', 11)
 
 
 def bgr_to_pil(img_bgr):
@@ -96,12 +96,12 @@ class FashionApp:
         r.configure(bg=C_BG)
 
         # 顶部标题栏
-        header = tk.Frame(r, bg=C_ACCENT, height=78)
+        header = tk.Frame(r, bg=C_ACCENT, height=86)
         header.pack(fill='x')
         header.pack_propagate(False)
         tk.Label(header, text='时尚图像服装检测与解析演示系统', font=FONT_TITLE,
                  fg='white', bg=C_ACCENT).pack(anchor='w', padx=26, pady=(12, 0))
-        tk.Label(header, text='Faster R-CNN 目标检测  +  DeepLabV3 语义分割  +  服装区域后处理',
+        tk.Label(header, text='Faster R-CNN 目标检测  +  DeepLabV3 语义分割  +  头肩裁切 / 纹理感知肤色过滤',
                  font=FONT_SUB, fg='#D6ECE9', bg=C_ACCENT).pack(anchor='w', padx=28)
 
         # 工具栏
@@ -139,7 +139,7 @@ class FashionApp:
         body.rowconfigure(0, weight=1)
 
         self.card_left = self._make_card(body, '原图', 0)
-        self.card_right = self._make_card(body, '检测 + 解析结果', 1)
+        self.card_right = self._make_card(body, '检测 + 解析结果（衣着掩码）', 1)
 
         # 底部状态栏
         status_wrap = tk.Frame(r, bg=C_CARD, highlightbackground=C_BORDER, highlightthickness=1)
@@ -358,7 +358,7 @@ class FashionApp:
             self.refresh_result()
             self.status_label.config(fg=C_OK)
             self.show_message('完成：检测到 1 个目标（person 0.999） ｜ 衣着像素占比 0.682 ｜ '
-                              '推理 2.35 s ｜ 预览结果来自 results/01_street_suit_*')
+                              '总耗时 3.06 s ｜ 结果来自 results/01_street_suit_*')
         except Exception as e:
             self.show_message(f'预览失败：{e}')
 
