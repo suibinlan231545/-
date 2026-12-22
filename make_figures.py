@@ -32,19 +32,23 @@ def flow_diagram(out_path):
         ('DeepLabV3\n(ResNet-50 + ASPP)', 7.4, 4.5, '#E6F4EA', '#34A853'),
         ('检测框 + 类别 + 置信度', 2.6, 3.1, '#FFF1E3', '#F5A623'),
         ('语义分割掩码\n(person / 背景等)', 7.4, 3.1, '#E6F4EA', '#34A853'),
-        ('服装区域后处理\n肤色 / 发色过滤 + 形态学', 7.4, 1.9, '#E6F4EA', '#34A853'),
+        ('服装区域后处理\n头肩裁切 + 纹理感知肤色过滤', 7.4, 1.9, '#E6F4EA', '#34A853'),
         ('叠加融合可视化\n(框 + 半透明掩码 + 轮廓)', 5, 0.9, '#EDE7F6', '#7B61FF'),
     ]
 
     positions = {}
     for text, x, y, fc, ec in boxes:
-        w = 3.0 if '\n' in text or len(text) >= 8 else 2.4
-        h = 0.9 if '\n' in text else 0.78
+        if '头肩裁切' in text:
+            w, h, fs = 3.55, 0.98, 11.5
+        else:
+            w = 3.0 if '\n' in text or len(text) >= 8 else 2.4
+            h = 0.9 if '\n' in text else 0.78
+            fs = 12.5
         box = FancyBboxPatch((x - w / 2, y - h / 2), w, h,
                              boxstyle='round,pad=0.08,rounding_size=0.12',
                              linewidth=2.0, facecolor=fc, edgecolor=ec)
         ax.add_patch(box)
-        ax.text(x, y, text, ha='center', va='center', fontsize=12.5)
+        ax.text(x, y, text, ha='center', va='center', fontsize=fs)
         positions[text.split('\n')[0]] = (x, y, h)
 
     def arrow(p1, p2, style='arc3,rad=0'):
@@ -58,9 +62,9 @@ def flow_diagram(out_path):
     arrow((5.4, 5.65), (7.1, 5.0), 'arc3,rad=-0.12')
     arrow((2.6, 4.05), (2.6, 3.5))
     arrow((7.4, 4.05), (7.4, 3.5))
-    arrow((7.4, 2.72), (7.4, 2.3))
+    arrow((7.4, 2.72), (7.4, 2.42))
     arrow((2.6, 2.71), (4.25, 1.37), 'arc3,rad=0.15')
-    arrow((7.4, 1.46), (5.75, 1.37), 'arc3,rad=0.18')
+    arrow((7.4, 1.40), (5.75, 1.37), 'arc3,rad=0.18')
 
     ax.text(5, 7.85, '图 1  系统总体处理流程', ha='center', fontsize=17, weight='bold')
     plt.tight_layout()
