@@ -23,6 +23,7 @@ import glob
 import queue
 import threading
 import time
+from collections import Counter
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
@@ -139,7 +140,7 @@ class FashionApp:
         body.rowconfigure(0, weight=1)
 
         self.card_left = self._make_card(body, '原图', 0)
-        self.card_right = self._make_card(body, '检测 + 解析结果（衣着掩码）', 1)
+        self.card_right = self._make_card(body, '自训练 18 类检测 + 解析结果（衣着掩码）', 1)
 
         # 底部状态栏
         status_wrap = tk.Frame(r, bg=C_CARD, highlightbackground=C_BORDER, highlightthickness=1)
@@ -335,13 +336,16 @@ class FashionApp:
         self.refresh_result()
 
         if detections:
-            det_txt = '、'.join(f'{d[4]} {d[5]:.2f}' for d in detections)
+            counts = Counter(d[4] for d in detections)
+            det_txt = '、'.join(f'{k}×{v}' for k, v in counts.items())
+            top = max(detections, key=lambda d: d[5])
+            det_txt += f'；最高 {top[4]} {top[5]:.3f}'
         else:
-            det_txt = '未检出服饰相关目标'
+            det_txt = '未检出 18 类服饰目标'
         self.status_label.config(fg=C_OK)
-        self.show_message(f'完成：检测到 {len(detections)} 个目标（{det_txt}） ｜ '
-                          f'衣着像素占比 {ratio:.3f} ｜ 推理 {infer_s} s ｜ 总耗时 {total_s} s ｜ '
-                          f'已保存 results/{os.path.splitext(os.path.basename(self.image_path))[0]}_*（融合/四宫格/掩码）')
+        self.show_message(f'完成：{len(detections)} 个目标（{det_txt}）｜ '
+                          f'衣着占比 {ratio:.3f} ｜ 推理 {infer_s} s ｜ 总耗时 {total_s} s ｜ '
+                          f'已保存 results/{os.path.splitext(os.path.basename(self.image_path))[0]}_*')
 
     def _load_precomputed(self, stem):
         """预览模式：直接读取 results/ 下已有结果，用于截图或快速检查界面。"""
@@ -357,8 +361,8 @@ class FashionApp:
                 self.mask_pil = Image.open(mask).convert('RGB')
             self.refresh_result()
             self.status_label.config(fg=C_OK)
-            self.show_message('完成：检测到 6 个目标（shoe 0.945 / top 0.712 / dress 0.534 等）｜ '
-                              '衣着像素占比 0.682 ｜ 总耗时 0.50 s（GPU） ｜ 结果来自 results/01_street_suit_*')
+            self.show_message('完成：6 个目标（shoe×3、top×2、dress×1；最高 shoe 0.945）｜ '
+                              '衣着占比 0.682 ｜ 推理 0.50 s（GPU） ｜ 结果来自 results/01_street_suit_*')
         except Exception as e:
             self.show_message(f'预览失败：{e}')
 

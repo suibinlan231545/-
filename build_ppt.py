@@ -312,7 +312,7 @@ def build():
                   '• 权重：models/fashion_detector_18class.pth'],
               50, 372, 420, 100, size=15, spacing=1.35, after=5)
     img(s, os.path.join(DOCS, 'fig_ui.png'), 500, 112, 410, 263)
-    add_text(s, '界面：自训练 18 类，01 号图 6 个目标、耗时 0.50 s。',
+    add_text(s, '界面：自训练 18 类，01 号图 6 个目标（GPU 推理）。',
              500, 380, 420, 24, size=15, color=GRAY)
     add_lines(s, ['• 三种视图：融合结果 / 四宫格 / 衣着掩码',
                   '• 状态栏：类别、衣着占比、耗时',
