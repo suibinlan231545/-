@@ -12,7 +12,7 @@
     4. 结果自动保存到 results/ 目录，状态栏显示检测类别、置信度、耗时
 
 说明：
-    - 首次点击「开始检测与解析」时才会加载模型（约 10 秒，并自动下载预训练权重约 390 MB）
+    - 首次点击「开始检测与解析」时加载模型（约 10 秒，自训练 18 类检测权重约 75 MB，DeepLabV3 分割权重约 230 MB）
     - 纯 CPU 即可运行；有 NVIDIA 显卡会自动使用 CUDA
     - 只想看界面效果：python gui_app.py --preview（直接读取 results/01_street_suit_* 现有结果）
 """
@@ -101,7 +101,7 @@ class FashionApp:
         header.pack_propagate(False)
         tk.Label(header, text='时尚图像服装检测与解析演示系统', font=FONT_TITLE,
                  fg='white', bg=C_ACCENT).pack(anchor='w', padx=26, pady=(12, 0))
-        tk.Label(header, text='Faster R-CNN 目标检测  +  DeepLabV3 语义分割  +  头肩裁切 / 纹理感知肤色过滤',
+        tk.Label(header, text='自训练 18 类 Faster R-CNN 检测  +  DeepLabV3 语义分割  +  头肩裁切 / 纹理感知肤色过滤',
                  font=FONT_SUB, fg='#D6ECE9', bg=C_ACCENT).pack(anchor='w', padx=28)
 
         # 工具栏
@@ -237,7 +237,7 @@ class FashionApp:
         self.busy = True
         self.btn_run.config(state='disabled', text='分析中…')
         self.btn_open.config(state='disabled')
-        self.show_message('正在加载预训练模型（首次运行会自动下载权重，约 390 MB，请耐心等待）…')
+        self.show_message('正在加载自训练 18 类检测模型与 DeepLabV3 分割模型…')
         threading.Thread(target=self._run_worker, daemon=True).start()
 
     def _run_worker(self):
@@ -357,8 +357,8 @@ class FashionApp:
                 self.mask_pil = Image.open(mask).convert('RGB')
             self.refresh_result()
             self.status_label.config(fg=C_OK)
-            self.show_message('完成：检测到 1 个目标（person 0.999） ｜ 衣着像素占比 0.682 ｜ '
-                              '总耗时 3.06 s ｜ 结果来自 results/01_street_suit_*')
+            self.show_message('完成：检测到 6 个目标（shoe 0.945 / top 0.712 / dress 0.534 等）｜ '
+                              '衣着像素占比 0.682 ｜ 总耗时 0.50 s（GPU） ｜ 结果来自 results/01_street_suit_*')
         except Exception as e:
             self.show_message(f'预览失败：{e}')
 

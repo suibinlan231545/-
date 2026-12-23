@@ -5,8 +5,12 @@ __pycache__/
 .DS_Store
 weights/
 *.pth
+!models/fashion_detector_18class.pth
 ~$*
 sync_numbers.py
 _mask_opt/
 _ppt_work/
+_wheels/
+_retrain/fashionpedia_val.parquet
+_retrain/test_out/
 时尚智能-答辩PPT（新版-306张）.pptx

@@ -1,0 +1,2 @@
+device: cuda
+epoch 11 loss=0.8293 val_mAP50=0.2244 time=120.2s

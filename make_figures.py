@@ -28,9 +28,9 @@ def flow_diagram(out_path):
     boxes = [
         ('输入时尚图像', 5, 7.2, '#E8F0FE', '#8AB4F8'),
         ('统一预处理\nRGB / ToTensor', 5, 6.0, '#FFFFFF', '#9AA0A6'),
-        ('Faster R-CNN\n(ResNet-50 + FPN)', 2.6, 4.5, '#FFF1E3', '#F5A623'),
+        ('Faster R-CNN 检测\nMobileNetV3 + FPN\n自训练 18 类', 2.6, 4.5, '#FFF1E3', '#F5A623'),
         ('DeepLabV3\n(ResNet-50 + ASPP)', 7.4, 4.5, '#E6F4EA', '#34A853'),
-        ('检测框 + 类别 + 置信度', 2.6, 3.1, '#FFF1E3', '#F5A623'),
+        ('18 类检测框 + 置信度', 2.6, 3.1, '#FFF1E3', '#F5A623'),
         ('语义分割掩码\n(person / 背景等)', 7.4, 3.1, '#E6F4EA', '#34A853'),
         ('服装区域后处理\n头肩裁切 + 纹理感知肤色过滤', 7.4, 1.9, '#E6F4EA', '#34A853'),
         ('叠加融合可视化\n(框 + 半透明掩码 + 轮廓)', 5, 0.9, '#EDE7F6', '#7B61FF'),
@@ -40,6 +40,8 @@ def flow_diagram(out_path):
     for text, x, y, fc, ec in boxes:
         if '头肩裁切' in text:
             w, h, fs = 3.55, 0.98, 11.5
+        elif 'Faster R-CNN 检测' in text or '18 类检测框' in text:
+            w, h, fs = 3.25, 1.15 if 'Faster' in text else 0.9, 11.0
         else:
             w = 3.0 if '\n' in text or len(text) >= 8 else 2.4
             h = 0.9 if '\n' in text else 0.78
@@ -58,12 +60,12 @@ def flow_diagram(out_path):
         ax.add_patch(a)
 
     arrow((5, 6.78), (5, 6.42))
-    arrow((4.6, 5.65), (2.9, 5.0), 'arc3,rad=0.12')
+    arrow((4.6, 5.65), (2.9, 5.08), 'arc3,rad=0.12')
     arrow((5.4, 5.65), (7.1, 5.0), 'arc3,rad=-0.12')
-    arrow((2.6, 4.05), (2.6, 3.5))
+    arrow((2.6, 3.92), (2.6, 3.56))
     arrow((7.4, 4.05), (7.4, 3.5))
     arrow((7.4, 2.72), (7.4, 2.42))
-    arrow((2.6, 2.71), (4.25, 1.37), 'arc3,rad=0.15')
+    arrow((2.6, 2.65), (4.25, 1.37), 'arc3,rad=0.15')
     arrow((7.4, 1.40), (5.75, 1.37), 'arc3,rad=0.18')
 
     ax.text(5, 7.85, '图 1  系统总体处理流程', ha='center', fontsize=17, weight='bold')
@@ -77,8 +79,8 @@ def code_shot(out_path):
     """渲染代码截图：ASCII 用等宽字体，中文注释用微软雅黑，逐字混排避免乱码。"""
     from PIL import Image, ImageDraw, ImageFont
 
-    code = '''detector  = load_detector(device)      # 加载 Faster R-CNN（ResNet-50 + FPN）
-segmenter = load_segmenter(device)    # 加载 DeepLabV3（ResNet-50 + ASPP）
+    code = '''detector  = load_detector(device)      # 加载自训练 18 类 Faster R-CNN
+segmenter = load_segmenter(device)    # 加载 DeepLabV3（VOC 预训练）
 
 image = cv2.imdecode(np.fromfile(image_path, dtype=np.uint8), cv2.IMREAD_COLOR)
 detections = detect_objects(detector, image, device, score_thresh)  # 目标检测
@@ -105,7 +107,7 @@ fused = fuse_result(image, detections, cloth_mask)                  # 检测框 
     lines = code.split('\n')
     line_h = 32
     pad = 20
-    width = 1180
+    width = 1280
     height = pad * 2 + line_h * len(lines)
 
     img = Image.new('RGB', (width, height), (30, 32, 38))

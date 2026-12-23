@@ -43,15 +43,15 @@ GRAY = '#5F666D'
 
 # (标题, 正文, 底色, 边框色, 标题色)
 STAGES = [
-    ('① 数据收集', '自采 6 张 + 扩展集 300 张\n共 306 张，覆盖多类场景\n街头 / 秀场 / 室内 / 棚拍',
+    ('① 数据收集', '公开 Fashionpedia 验证集\n1158 张（CC BY 4.0）\n+ 6 张演示测试图\n共 1164 张图片',
      '#EEF6F4', '#1F6F6B', ACCENT),
-    ('② 清洗整理', '统一命名与编号\n统一转为 JPG\n逐张核对可读、无重复',
+    ('② 清洗整理', '46 类归并为 18 类\n上衣 / 鞋 / 包 / 配饰…\nbbox 转 COCO 格式\n926 / 116 / 116 划分',
      '#F3F6F5', '#9FB8B5', ACCENT),
-    ('③ 人工打标', 'LabelImg：矩形框\n→ person / handbag\nLabelMe：多边形\n→ 上衣 / 下装 / 鞋 / 包',
+    ('③ 标注整理', '继承公开 4680 个检测框\n本组做类别归并、转换\n6 张演示图人工核对\n作为最终评测参照',
      '#FFF6EC', '#E2A45A', ORANGE),
-    ('④ 格式转换', 'VOC XML / COCO JSON\nLabelMe JSON → 掩码 PNG\n（像素值 = 类别编号）',
+    ('④ 自己训练', 'Faster R-CNN\n+ MobileNetV3\n冻结主干，微调检测头\n18 类 + 背景共 19 类\n保存 best 权重',
      '#F3F6F5', '#9FB8B5', ACCENT),
-    ('⑤ 划分与输入', '自采 6 张作演示测试集\n扩展 300 张作数据池\n检测：RGB + ToTensor\n分割：ImageNet 标准化',
+    ('⑤ 演示与测试', '1158 张训练池\n6 张演示图独立测试\n检测：RGB + ToTensor\n分割：ImageNet 标准化',
      '#EEF6F4', '#1F6F6B', ACCENT),
 ]
 

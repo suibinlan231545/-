@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
 """
-基于预训练模型的时尚图像服装检测与解析演示系统
+自己训练的 18 类时尚检测 + 服装区域解析演示系统
 ================================================
 
 输入一张时尚图片，输出同时包含：
-  1) 目标检测边界框（Faster R-CNN + ResNet-50-FPN，COCO 预训练权重）
+  1) 18 类目标检测边界框（Faster R-CNN + MobileNetV3-Large-FPN，在 1158 张 Fashionpedia 子集上自己微调）
   2) 服装区域分割掩码（DeepLabV3 + ResNet-50，VOC 预训练权重 + 头肩裁切/纹理感知肤色过滤后处理）
 
 用法：
     python detect_and_parse.py --input examples --output results
-    python detect_and_parse.py --input examples/01_street.jpg --output results
+    python detect_and_parse.py --input examples/01_street_suit.jpg --output results
 """
 
 import argparse
@@ -24,37 +24,7 @@ import torch
 import torchvision
 from torchvision.transforms import functional as F
 
-# ----------------------------------------------------------------------------
-# COCO 80 类名称（Faster R-CNN 输出索引 -> 类别名）
-# ----------------------------------------------------------------------------
-COCO_CLASSES = [
-    '__background__', 'person', 'bicycle', 'car', 'motorcycle', 'airplane', 'bus',
-    'train', 'truck', 'boat', 'traffic light', 'fire hydrant', 'N/A', 'stop sign',
-    'parking meter', 'bench', 'bird', 'cat', 'dog', 'horse', 'sheep', 'cow',
-    'elephant', 'bear', 'zebra', 'giraffe', 'N/A', 'backpack', 'umbrella', 'N/A', 'N/A',
-    'handbag', 'tie', 'suitcase', 'frisbee', 'skis', 'snowboard', 'sports ball',
-    'kite', 'baseball bat', 'baseball glove', 'skateboard', 'surfboard', 'tennis racket',
-    'bottle', 'N/A', 'wine glass', 'cup', 'fork', 'knife', 'spoon', 'bowl', 'banana',
-    'apple', 'sandwich', 'orange', 'broccoli', 'carrot', 'hot dog', 'pizza', 'donut',
-    'cake', 'chair', 'couch', 'potted plant', 'bed', 'N/A', 'dining table', 'N/A', 'N/A',
-    'toilet', 'N/A', 'tv', 'laptop', 'mouse', 'remote', 'keyboard', 'cell phone',
-    'microwave', 'oven', 'toaster', 'sink', 'refrigerator', 'N/A', 'book',
-    'clock', 'vase', 'scissors', 'teddy bear', 'hair drier', 'toothbrush',
-]
-
-# 与“时尚/穿着”相关的类别索引：人、背包、雨伞、手提包、领带、行李箱、瓶子
-FASHION_CLASS_IDS = [1, 27, 28, 31, 32, 33, 44]
-
-# 每个类别固定一种颜色，便于多图之间对照
-CLASS_COLORS = {
-    'person': (0, 200, 0),
-    'backpack': (0, 140, 255),
-    'handbag': (255, 128, 0),
-    'tie': (200, 0, 200),
-    'suitcase': (255, 0, 0),
-    'umbrella': (128, 0, 255),
-    'bottle': (0, 255, 255),
-}
+from fashion_model import CLASSES, NAME_CN, COLORS, build_detector
 
 # VOC 20 类的调色板（DeepLabV3 输出索引 -> 颜色），0 为背景
 VOC_PALETTE = np.array([
@@ -66,15 +36,16 @@ VOC_PALETTE = np.array([
 ], dtype=np.uint8)
 
 
-def load_detector(device):
-    """加载 COCO 预训练的 Faster R-CNN（ResNet-50 + FPN 主干）。"""
-    try:
-        # torchvision >= 0.13 的新接口
-        model = torchvision.models.detection.fasterrcnn_resnet50_fpn(
-            weights='DEFAULT', weights_backbone='DEFAULT')
-    except (TypeError, ValueError):
-        # 兼容旧版本接口
-        model = torchvision.models.detection.fasterrcnn_resnet50_fpn(pretrained=True)
+def load_detector(device, weights_path=None):
+    """加载在 1158 张 Fashionpedia 子集上自己训练的 18 类 Faster R-CNN 检测模型。"""
+    if weights_path is None:
+        weights_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                    'models', 'fashion_detector_18class.pth')
+    if not os.path.exists(weights_path):
+        raise FileNotFoundError(
+            f'未找到训练好的模型权重：{weights_path}\n请先运行 train_detector.py 生成模型。')
+    model = build_detector(num_classes=len(CLASSES) + 1, pretrained_coco=False,
+                           checkpoint=weights_path, map_location=device)
     model.eval().to(device)
     return model
 
@@ -91,7 +62,7 @@ def load_segmenter(device):
 
 
 def detect_objects(model, image_bgr, device, score_thresh=0.5, fashion_only=True):
-    """目标检测：返回 [[x1,y1,x2,y2,label,score], ...]"""
+    """18 类目标检测：返回 [[x1,y1,x2,y2,label,score], ...]，label 为英文类别名。"""
     image_rgb = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB)
     input_tensor = F.to_tensor(image_rgb).to(device)
     with torch.no_grad():
@@ -105,10 +76,11 @@ def detect_objects(model, image_bgr, device, score_thresh=0.5, fashion_only=True
     for box, score, label in zip(boxes, scores, labels):
         if score < score_thresh:
             continue
-        if fashion_only and int(label) not in FASHION_CLASS_IDS:
+        idx = int(label) - 1
+        if idx < 0 or idx >= len(CLASSES):
             continue
         results.append([int(box[0]), int(box[1]), int(box[2]), int(box[3]),
-                        COCO_CLASSES[int(label)], float(score)])
+                        CLASSES[idx], float(score)])
     return results
 
 
@@ -245,7 +217,7 @@ def draw_detections(image, detections, thickness=None):
     th = thickness or max(1, int(1 + 2 * scale))
     fs = 0.28 + 0.42 * scale
     for x1, y1, x2, y2, label, score in detections:
-        color = CLASS_COLORS.get(label, (0, 255, 0))
+        color = COLORS.get(label, (0, 255, 0))
         cv2.rectangle(out, (x1, y1), (x2, y2), color, th)
         text = f"{label}: {score:.2f}"
         ty = y1 - int(8 * scale) if y1 - int(8 * scale) > int(14 * scale) else y1 + int(18 * scale)
@@ -275,7 +247,7 @@ def draw_legend(image, detections, anchor='bottom-left'):
     y = y0 + int(8 * scale + 12)
     for label, n in counts.items():
         cv2.putText(out, f"{label} x{n}", (x0 + int(5 * scale + 3), y),
-                    cv2.FONT_HERSHEY_SIMPLEX, fs, CLASS_COLORS.get(label, (0, 0, 0)),
+                    cv2.FONT_HERSHEY_SIMPLEX, fs, COLORS.get(label, (0, 0, 0)),
                     max(1, int(1 + scale)))
         y += line_h
     return out
@@ -367,6 +339,7 @@ def main():
     parser.add_argument('--input', default='examples', help='输入图片或图片目录')
     parser.add_argument('--output', default='results', help='结果输出目录')
     parser.add_argument('--score-thresh', type=float, default=0.5, help='检测置信度阈值')
+    parser.add_argument('--weights', default=None, help='训练好的模型权重路径，默认 models/fashion_detector_18class.pth')
     parser.add_argument('--device', default='auto', help='auto / cpu / cuda')
     parser.add_argument('--no-panel', action='store_true', help='不输出 2x2 对比图')
     args = parser.parse_args()
@@ -392,7 +365,7 @@ def main():
         print('未找到图片，请把测试图片放入 examples/ 目录')
         sys.exit(1)
 
-    detector = load_detector(device)
+    detector = load_detector(device, args.weights)
     segmenter = load_segmenter(device)
 
     infos = []

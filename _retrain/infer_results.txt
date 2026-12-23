@@ -1,0 +1,16 @@
+运行设备：cuda
+[完成] 01_street_suit.jpg  检测=6个  衣着占比=0.682  耗时=0.5s
+[完成] 02_street_jumpsuit.jpg  检测=6个  衣着占比=0.611  耗时=0.2s
+[完成] 03_runway_gown.jpg  检测=2个  衣着占比=0.439  耗时=0.74s
+[完成] 04_indoor_dress.jpg  检测=2个  衣着占比=0.83  耗时=0.08s
+[完成] 05_street_jersey.jpg  检测=7个  衣着占比=0.522  耗时=0.44s
+[完成] 06_studio_suit.jpg  检测=7个  衣着占比=0.874  耗时=0.08s
+
+========== 汇总 ==========
+01_street_suit.jpg: 目标=[('shoe', 0.945), ('top', 0.712), ('shoe', 0.616), ('top', 0.553), ('dress', 0.534), ('shoe', 0.509)] 衣着像素占比=0.682 用时=0.5s
+02_street_jumpsuit.jpg: 目标=[('shoe', 0.986), ('shoe', 0.894), ('shoe', 0.881), ('dress', 0.78), ('pants', 0.697), ('shoe', 0.605)] 衣着像素占比=0.611 用时=0.2s
+03_runway_gown.jpg: 目标=[('dress', 0.753), ('dress', 0.723)] 衣着像素占比=0.439 用时=0.74s
+04_indoor_dress.jpg: 目标=[('bag', 0.947), ('dress', 0.682)] 衣着像素占比=0.83 用时=0.08s
+05_street_jersey.jpg: 目标=[('shoe', 0.994), ('bag', 0.987), ('shoe', 0.977), ('top', 0.588), ('pants', 0.565), ('bag', 0.563), ('bag', 0.556)] 衣着像素占比=0.522 用时=0.44s
+06_studio_suit.jpg: 目标=[('shoe', 0.913), ('bag', 0.878), ('pants', 0.848), ('top', 0.786), ('shoe', 0.721), ('dress', 0.665), ('shoe', 0.512)] 衣着像素占比=0.874 用时=0.08s
+结果已保存到：C:\Users\xiaoqi\Doubao\chats\2026-12-14\new-chat\fashion-demo\results

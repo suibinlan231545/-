@@ -1,0 +1,28 @@
+device: cuda
+epoch 11 loss=0.6212 val_mAP50=0.3187 time=129.3s
+epoch 12 loss=0.6125 val_mAP50=0.3285 time=76.2s
+  saved best -> C:\Users\xiaoqi\Doubao\chats\2026-12-14\new-chat\fashion-demo\models\fashion_detector_18class.pth (val_mAP50=0.3285)
+epoch 13 loss=0.6064 val_mAP50=0.3289 time=54.9s
+  saved best -> C:\Users\xiaoqi\Doubao\chats\2026-12-14\new-chat\fashion-demo\models\fashion_detector_18class.pth (val_mAP50=0.3289)
+epoch 14 loss=0.6046 val_mAP50=0.3304 time=37.1s
+  saved best -> C:\Users\xiaoqi\Doubao\chats\2026-12-14\new-chat\fashion-demo\models\fashion_detector_18class.pth (val_mAP50=0.3304)
+TEST mAP@0.5 = 0.2941
+  dress: 0.7804
+  pants: 0.7043
+  shoe: 0.6274
+  top: 0.5313
+  bag: 0.4146
+  skirt: 0.3954
+  jacket: 0.3473
+  coat: 0.2743
+  shorts: 0.2632
+  hat: 0.2351
+  glasses: 0.2202
+  scarf: 0.1838
+  socks_tights: 0.1683
+  belt: 0.0824
+  headwear: 0.0664
+  jumpsuit: 0.0000
+  glove: 0.0000
+  watch: 0.0000
+done elapsed= 300.6
